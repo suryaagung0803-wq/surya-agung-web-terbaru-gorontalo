@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOKO SURYA AGUNG GORONTALO — Katalog Elektronik Resmi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#162447',
+              900: '#0c1326',
+              950: '#060a14',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal { animation: modalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+
+    @keyframes shineSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      60%, 100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .card-shine::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      animation: shineSweep 5s infinite;
+      pointer-events: none;
+    }
+
+    .sa-glow {
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.4)) drop-shadow(0 0 32px rgba(236, 72, 153, 0.25));
+    }
+    .glass-dark {
+      background: rgba(11, 18, 36, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .mesh-hero-1 {
+      background: radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.32), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(236, 72, 153, 0.28), transparent 48%),
+                  linear-gradient(135deg, #070d1f 0%, #111c3d 52%, #1d1136 100%);
+    }
+    .mesh-hero-2 {
+      background: radial-gradient(circle at 82% 25%, rgba(16, 185, 129, 0.32), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(59, 130, 246, 0.32), transparent 50%),
+                  linear-gradient(135deg, #06131f 0%, #0d2638 52%, #101b3b 100%);
+    }
+    .mesh-hero-3 {
+      background: radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.34), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(225, 29, 72, 0.3), transparent 48%),
+                  linear-gradient(135deg, #160a1e 0%, #2b102f 52%, #0f172a 100%);
+    }
+    .dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-tag-area, #print-tag-area * { visibility: visible !important; }
+      #print-tag-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 20px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100/90 dark:bg-navy-950 text-slate-800 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[130] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Hidden Print Area for Price Tag -->
+  <div id="print-tag-area" class="hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP ANNOUNCEMENT TICKER BAR                                           -->
+  <!-- ===================================================================== -->
+  <div class="bg-gradient-to-r from-blue-700 via-indigo-600 to-pink-600 text-white text-[11px] sm:text-xs font-bold py-2 overflow-hidden border-b border-white/15 relative z-40">
+    <div class="animate-marquee flex items-center gap-8">
+      <span class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[10px]">KATALOG RESMI</span> TOKO SURYA AGUNG GORONTALO — PILIHAN ELEKTRONIK TERLENGKAP &amp; BERGARANSI!</span>
+      <span class="text-white/50">✦</span>
+      <span class="flex items-center gap-2"><i data-lucide="truck" class="w-3.5 h-3.5 text-cyan-300"></i> PENGIRIMAN &amp; INSTALASI AREA KOTA GORONTALO</span>
+      <span class="text-white/50">✦</span>
+      <span class="flex items-center gap-2"><i data-lucide="credit-card" class="w-3.5 h-3.5 text-lime-300"></i> MELAYANI CASH, TRANSFER, &amp; KREDIT CICILAN</span>
+      <span class="text-white/50">✦</span>
+      <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-300"></i> 100% PRODUK BARU &amp; BERGARANSI RESMI PABRIK</span>
+      <span class="text-white/50">✦</span>
+      <span class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[10px]">KATALOG RESMI</span> TOKO SURYA AGUNG GORONTALO — PILIHAN ELEKTRONIK TERLENGKAP &amp; BERGARANSI!</span>
+      <span class="text-white/50">✦</span>
+      <span class="flex items-center gap-2"><i data-lucide="truck" class="w-3.5 h-3.5 text-cyan-300"></i> PENGIRIMAN &amp; INSTALASI AREA KOTA GORONTALO</span>
+      <span class="text-white/50">✦</span>
+      <span class="flex items-center gap-2"><i data-lucide="credit-card" class="w-3.5 h-3.5 text-lime-300"></i> MELAYANI CASH, TRANSFER, &amp; KREDIT CICILAN</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN WELCOME GATE / MENU LOGIN                                 -->
+  <!-- ===================================================================== -->
+  <div id="welcome-gate" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#040711] via-[#0a1226] to-[#130d24] flex items-center justify-center p-4 overflow-y-auto">
+    <div class="fixed -top-24 -left-24 w-96 h-96 rounded-full bg-cyan-500/20 blur-[120px] pointer-events-none"></div>
+    <div class="fixed -bottom-24 -right-24 w-96 h-96 rounded-full bg-pink-600/25 blur-[120px] pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-md glass-dark border border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden animate-modal my-auto">
+      <div class="pt-7 pb-4 px-6 text-center bg-gradient-to-b from-slate-900/95 to-transparent relative">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 border border-cyan-400/40 text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider mb-3">
+          <i data-lucide="sparkles" class="w-3 h-3"></i> Katalog Elektronik &amp; Daftar Harga
+        </span>
+        <!-- Logo Asli Toko -->
+        <div class="w-28 h-28 mx-auto mb-3.5 rounded-2xl bg-black border border-slate-700/80 p-1.5 flex items-center justify-center shadow-2xl sa-glow overflow-hidden">
+          <img
+            src="WhatsApp Image 2026-12-15 at 10.46.47 AM_2.jpeg"
+            alt="Logo TOKO SURYA AGUNG GORONTALO"
+            class="store-logo-img w-full h-full object-contain rounded-xl"
+            onerror="handleLogoFallback(this)"
+          />
+        </div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white uppercase leading-tight">
+          TOKO SURYA AGUNG
+          <span class="block text-sm sm:text-base font-extrabold bg-gradient-to-r from-cyan-400 via-lime-400 to-pink-500 bg-clip-text text-transparent tracking-widest mt-0.5">
+            GORONTALO
+          </span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">Katalog Elektronik Resmi &amp; Referensi Harga</p>
+      </div>
+
+      <div class="px-6 pb-6">
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-800/90 rounded-2xl border border-slate-700/70 mb-5">
+          <button
+            id="gate-tab-visitor"
+            onclick="switchGateTab('visitor')"
+            class="py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md"
+          >
+            Pengunjung
+          </button>
+          <button
+            id="gate-tab-admin"
+            onclick="switchGateTab('admin')"
+            class="py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white"
+          >
+            Admin Toko
+          </button>
+        </div>
+
+        <!-- Panel 1: Masuk sebagai Pengunjung -->
+        <div id="gate-panel-visitor" class="space-y-4">
+          <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/70 text-xs sm:text-sm text-slate-300 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-cyan-400">
+              <i data-lucide="shield" class="w-4 h-4"></i>
+              <span>Akses Pengunjung</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-300/90 list-disc list-inside">
+              <li>Cek katalog lengkap &amp; spesifikasi asli tiap tipe</li>
+              <li>Filter <strong>Kulkas (1–4 Pintu)</strong>, <strong>TV (Inch)</strong>, <strong>M. Cuci (Kg)</strong>, <strong>AC (PK)</strong></li>
+              <li>Bandingkan harga &amp; simpan produk favorit Anda</li>
+              <li>Pesan langsung ke admin toko via WhatsApp</li>
+            </ul>
+            <p class="text-[11px] text-slate-400 pt-1 border-t border-slate-700/60">
+              *Mode Pengunjung menampilkan daftar katalog &amp; pemesanan WhatsApp.
+            </p>
+          </div>
+          <button
+            onclick="enterAsVisitor()"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500 hover:opacity-95 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25"
+          >
+            <i data-lucide="arrow-right-circle" class="w-5 h-5"></i>
+            <span>Masuk ke Katalog Sekarang</span>
+          </button>
+        </div>
+
+        <!-- Panel 2: Login Admin Toko (Password default tidak ditampilkan) -->
+        <form id="gate-panel-admin" class="hidden space-y-4" onsubmit="handleGateAdminLogin(event)">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">Username Admin</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="gate-admin-username"
+                type="text"
+                required
+                placeholder="Masukkan username admin"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-900/90 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-pink-500 transition"
+              />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">Password Admin</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="gate-admin-password"
+                type="password"
+                required
+                placeholder="Masukkan password admin"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-900/90 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-pink-500 transition"
+              />
+            </div>
+          </div>
+          <p id="gate-login-error" class="hidden text-xs font-semibold text-rose-300 bg-rose-950/60 border border-rose-500/40 rounded-xl px-3.5 py-2.5"></p>
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-pink-500/20"
+          >
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <span>Login Admin Toko</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN NAVBAR                                                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-xl text-white border-b border-slate-800/90 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Store Logo & Name -->
+        <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-black border border-slate-700 p-1 flex items-center justify-center shadow-lg group-hover:scale-105 transition sa-glow overflow-hidden">
+            <img
+              src="WhatsApp Image 2026-12-15 at 10.46.47 AM_2.jpeg"
+              alt="Logo TOKO SURYA AGUNG GORONTALO"
+              class="store-logo-img w-full h-full object-contain rounded-xl"
+              onerror="handleLogoFallback(this)"
+            />
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-black tracking-tight leading-none uppercase">TOKO SURYA AGUNG</h1>
+            <p class="text-[10px] sm:text-[11px] font-extrabold bg-gradient-to-r from-cyan-400 via-lime-400 to-pink-400 bg-clip-text text-transparent tracking-widest mt-0.5 uppercase">GORONTALO</p>
+          </div>
+        </a>
+
+        <!-- Search Form -->
+        <form id="search-form" class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 max-w-xl flex items-center gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Cari merek, tipe, kode SKU, pintu, inch, kg, pk..."
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+            />
+            <button type="button" id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-95 text-white text-sm font-bold transition shrink-0 flex items-center gap-1.5 shadow-md">
+            <i data-lucide="search" class="w-4 h-4 hidden sm:inline"></i>
+            <span>Cari</span>
+          </button>
+        </form>
+
+        <!-- Actions -->
+        <div class="order-2 lg:order-3 flex items-center gap-2 shrink-0">
+          <!-- Dark/Light Toggle -->
+          <button
+            onclick="toggleDarkMode()"
+            title="Ganti Tema Gelap/Terang"
+            class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition"
+          >
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4 text-amber-300"></i>
+          </button>
+
+          <!-- Favorites Toggle -->
+          <button
+            id="fav-toggle-btn"
+            onclick="toggleFavoritesFilter()"
+            class="relative p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition flex items-center gap-1.5 text-sm font-medium"
+            title="Favorit Saya"
+          >
+            <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
+            <span id="fav-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Role Badge -->
+          <span id="role-badge" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 border border-slate-700 text-slate-300">
+            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+            <span id="role-text">Pengunjung</span>
+          </span>
+
+          <!-- Ganti Akun Button -->
+          <button
+            onclick="openWelcomeGate()"
+            class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-sm"
+            title="Keluar / Ganti Akun"
+          >
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Ganti Akun</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Control Bar (Visible only in Admin Mode) -->
+  <div id="admin-bar" class="hidden bg-gradient-to-r from-indigo-950 via-navy-900 to-purple-950 text-white border-b border-pink-500/30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-bold uppercase tracking-wider flex items-center gap-1 shrink-0">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Mode Admin
+          </span>
+          <span class="text-xs text-slate-300">Kelola produk, harga, spesifikasi asli, brand &amp; kategori baru, serta logo toko.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openProductFormModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> + Tambah Produk
+          </button>
+          <button onclick="openBrandCategoryModal()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow">
+            <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i> + Brand / Kategori
+          </button>
+          <button onclick="openLogoManagerModal()" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold flex items-center gap-1.5 transition shadow">
+            <i data-lucide="image" class="w-3.5 h-3.5"></i> Logo Toko
+          </button>
+          <button onclick="exportCatalogJSON()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export
+          </button>
+          <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import
+            <input type="file" id="import-json-input" accept="application/json" class="hidden" onchange="importCatalogJSON(event)" />
+          </label>
+          <button onclick="openResetConfirmModal()" class="px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/40 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT                                                          -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-7">
+
+    <!-- =================================================================== -->
+    <!-- 1. HERO SHOWCASE CAROUSEL                                           -->
+    <!-- =================================================================== -->
+    <section class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-800/80">
+      <div id="hero-slides-container" class="relative">
+        <!-- Slide 1: SMART TV 4K, QLED & QNED -->
+        <div class="hero-slide mesh-hero-1 dot-grid text-white p-6 sm:p-8 lg:p-10 transition-all duration-500" data-slide="0">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5">
+                  <i data-lucide="tv" class="w-3.5 h-3.5"></i> Koleksi Unggulan TV
+                </span>
+                <span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-cyan-300 text-xs font-bold">
+                  TOKO SURYA AGUNG GORONTALO
+                </span>
+              </div>
+
+              <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-[1.12]">
+                SMART TV, GOOGLE TV
+                <span class="block bg-gradient-to-r from-cyan-300 via-lime-300 to-pink-400 bg-clip-text text-transparent">
+                  QLED &amp; QNED LAYAR LEBAR
+                </span>
+              </h2>
+
+              <p class="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+                Pilihan TV ukuran 32&quot; hingga 100&quot; dari Polytron, Aqua, Panasonic, TCL, LG, Hisense, dan Sharp dengan gambar tajam dan dukungan layanan streaming modern.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="activateCategoryFilter('TV')" class="card-shine relative overflow-hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-cyan-500/25 flex items-center gap-2 transition">
+                  <i data-lucide="tv" class="w-4 h-4"></i> Jelajahi Koleksi TV
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="relative rounded-3xl bg-gradient-to-br from-white/12 to-white/5 backdrop-blur-md border border-white/20 p-5 sm:p-6 shadow-2xl animate-float">
+                <div class="absolute -top-3 -right-2 px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black text-xs shadow-lg rotate-3">
+                  32&quot; – 100&quot; READY
+                </div>
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-black border border-slate-700 p-1 shrink-0 sa-glow">
+                    <img src="WhatsApp Image 2026-12-15 at 10.46.47 AM_2.jpeg" alt="Logo" class="store-logo-img w-full h-full object-contain rounded-xl" onerror="handleLogoFallback(this)" />
+                  </div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-widest text-cyan-300 font-extrabold">Layanan Toko</div>
+                    <div class="font-display text-base sm:text-lg font-black text-white tracking-wide">Garansi Resmi &amp; Cek Unit</div>
+                  </div>
+                </div>
+                <div class="rounded-2xl bg-slate-950/80 border border-cyan-400/30 p-4 flex items-center justify-between gap-4">
+                  <svg viewBox="0 0 160 100" class="w-28 h-20 shrink-0" fill="none">
+                    <defs>
+                      <linearGradient id="tvGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#06b6d4"/>
+                        <stop offset="50%" stop-color="#3b82f6"/>
+                        <stop offset="100%" stop-color="#ec4899"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="10" y="10" width="140" height="72" rx="8" fill="#090d1a" stroke="url(#tvGrad)" stroke-width="4"/>
+                    <rect x="18" y="18" width="124" height="56" rx="4" fill="url(#tvGrad)" fill-opacity="0.35"/>
+                    <circle cx="80" cy="46" r="16" fill="#ffffff" fill-opacity="0.15"/>
+                    <polygon points="76,39 89,46 76,53" fill="#ffffff"/>
+                    <path d="M58 82L50 94H110L102 82" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+                  </svg>
+                  <div class="text-right">
+                    <span class="text-[10px] font-bold uppercase text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded">Mulai Dari</span>
+                    <div class="text-xl sm:text-2xl font-black text-white mt-1">Rp 2,85 Jt</div>
+                    <div class="text-[11px] text-slate-400">HD, FHD, 4K, QLED &amp; QNED</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: KULKAS & MESIN CUCI -->
+        <div class="hero-slide hidden mesh-hero-2 dot-grid text-white p-6 sm:p-8 lg:p-10 transition-all duration-500" data-slide="1">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5">
+                  <i data-lucide="snowflake" class="w-3.5 h-3.5"></i> Peralatan Rumah Tangga
+                </span>
+                <span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-emerald-300 text-xs font-bold">
+                  HEMAT LISTRIK &amp; KAPASITAS BESAR
+                </span>
+              </div>
+
+              <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-[1.12]">
+                KULKAS 1–4 PINTU &amp;
+                <span class="block bg-gradient-to-r from-emerald-300 via-cyan-300 to-lime-300 bg-clip-text text-transparent">
+                  MESIN CUCI 2 TABUNG &amp; INVERTER
+                </span>
+              </h2>
+
+              <p class="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+                Tersedia kulkas 1 pintu, 2 pintu, dan 4 pintu serta mesin cuci manual, top loading, dan front loading dengan berbagai kapasitas sesuai kebutuhan keluarga.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="activateCategoryFilter('Kulkas')" class="card-shine relative overflow-hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-emerald-500/25 flex items-center gap-2 transition">
+                  <i data-lucide="columns-2" class="w-4 h-4"></i> Lihat Koleksi Kulkas
+                </button>
+                <button onclick="activateCategoryFilter('Mesin Cuci')" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm backdrop-blur transition flex items-center gap-1.5">
+                  <i data-lucide="waves" class="w-4 h-4 text-teal-300"></i> Lihat Mesin Cuci
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="relative rounded-3xl bg-gradient-to-br from-white/12 to-white/5 backdrop-blur-md border border-white/20 p-5 sm:p-6 shadow-2xl animate-float">
+                <div class="absolute -top-3 -right-2 px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs shadow-lg -rotate-2">
+                  MULTI KAPASITAS
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-2xl bg-slate-950/75 border border-emerald-400/30 p-3.5 text-center">
+                    <div class="text-xs font-extrabold text-emerald-300 uppercase">Kulkas 1–4 Pintu</div>
+                    <div class="text-lg sm:text-xl font-black text-white mt-1">Rp 1,55 Jt</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">Polytron, Aqua, LG, Hitachi, Toshiba</div>
+                  </div>
+                  <div class="rounded-2xl bg-slate-950/75 border border-cyan-400/30 p-3.5 text-center">
+                    <div class="text-xs font-extrabold text-cyan-300 uppercase">Mesin Cuci</div>
+                    <div class="text-lg sm:text-xl font-black text-white mt-1">Rp 1,70 Jt</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">Manual, Top &amp; Front Load</div>
+                  </div>
+                </div>
+                <div class="mt-3 px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-[11px] text-emerald-200 font-semibold flex items-center justify-between">
+                  <span>Garansi Resmi Pabrik</span>
+                  <span class="font-black">TERSEDIA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: AC & SPEAKER -->
+        <div class="hero-slide hidden mesh-hero-3 dot-grid text-white p-6 sm:p-8 lg:p-10 transition-all duration-500" data-slide="2">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white text-xs font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Pendingin &amp; Audio
+                </span>
+                <span class="px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-amber-300 text-xs font-bold">
+                  AC SPLIT, PORTABLE, STANDING &amp; SPEAKER
+                </span>
+              </div>
+
+              <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-[1.12]">
+                AC SEJUK CEPAT &amp;
+                <span class="block bg-gradient-to-r from-amber-300 via-orange-300 to-pink-400 bg-clip-text text-transparent">
+                  SPEAKER AKTIF BERTENAGA
+                </span>
+              </h2>
+
+              <p class="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+                Pilihan AC Split 0.5 PK hingga 2 PK, Portable, Floor Standing 3 PK &amp; 5 PK serta speaker aktif Polytron, Sharp, dan Panasonic untuk rumah maupun acara.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="activateCategoryFilter('AC')" class="card-shine relative overflow-hidden px-5 py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-500 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-rose-500/25 flex items-center gap-2 transition">
+                  <i data-lucide="wind" class="w-4 h-4"></i> Lihat Koleksi AC
+                </button>
+                <button onclick="activateCategoryFilter('Speaker')" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm backdrop-blur transition flex items-center gap-1.5">
+                  <i data-lucide="speaker" class="w-4 h-4 text-amber-300"></i> Lihat Speaker
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="relative rounded-3xl bg-gradient-to-br from-white/12 to-white/5 backdrop-blur-md border border-white/20 p-5 sm:p-6 shadow-2xl animate-float">
+                <div class="absolute -top-3 -right-2 px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black text-xs shadow-lg rotate-2">
+                  STOK TOKO
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-2xl bg-slate-950/75 border border-rose-400/30 p-3.5 text-center">
+                    <div class="text-xs font-extrabold text-rose-300 uppercase">AC &amp; Standing</div>
+                    <div class="text-lg sm:text-xl font-black text-white mt-1">Rp 3,50 Jt</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">0.5 PK, 1 PK, 1.5 PK, 2–5 PK</div>
+                  </div>
+                  <div class="rounded-2xl bg-slate-950/75 border border-amber-400/30 p-3.5 text-center">
+                    <div class="text-xs font-extrabold text-amber-300 uppercase">Speaker Aktif</div>
+                    <div class="text-lg sm:text-xl font-black text-white mt-1">Rp 2,40 Jt</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">Polytron PAS, Sharp, Panasonic</div>
+                  </div>
+                </div>
+                <div class="mt-3 px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/30 text-[11px] text-amber-200 font-semibold flex items-center justify-between">
+                  <span>Konsultasi &amp; Pemesanan</span>
+                  <span class="font-black">WHATSAPP READY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls & Dots -->
+      <div class="bg-slate-950/90 px-5 py-3 flex items-center justify-between border-t border-white/10">
+        <div class="flex items-center gap-2">
+          <button onclick="setHeroSlide(0)" class="hero-dot h-2.5 w-8 rounded-full bg-cyan-400 transition-all"></button>
+          <button onclick="setHeroSlide(1)" class="hero-dot h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all"></button>
+          <button onclick="setHeroSlide(2)" class="hero-dot h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all"></button>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="hidden sm:inline text-[11px] text-slate-400 mr-2">Geser Sorotan Katalog:</span>
+          <button onclick="prevHeroSlide()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition" title="Sebelumnya">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button onclick="nextHeroSlide()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition" title="Berikutnya">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. KARTU SOROTAN KATEGORI UTAMA                                    -->
+    <!-- =================================================================== -->
+    <section class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white flex items-center justify-center shadow-md">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight">PILIHAN UNIT UNGGULAN TOKO</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Klik kartu untuk melihat detail tipe atau langsung menuju katalog kategori terkait</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Card 1: TV Layar Besar -->
+        <div class="card-shine relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-indigo-900 to-cyan-900 text-white p-5 border border-cyan-400/30 shadow-xl flex flex-col justify-between group">
+          <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">GOOGLE TV &amp; QLED</span>
+              <span class="text-[11px] font-extrabold text-cyan-300">32&quot; – 100&quot;</span>
+            </div>
+            <h4 class="text-lg font-black leading-snug">POLYTRON 43UG9059 &amp; TCL 50P7L</h4>
+            <p class="text-xs text-blue-200/90 mt-1">Tampilan jernih dan fitur pintar untuk hiburan keluarga di rumah.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/15 flex items-end justify-between gap-2">
+            <div>
+              <div class="text-[11px] text-cyan-200/80 font-semibold">POLYTRON 43UG9059</div>
+              <div class="text-xl font-black text-amber-300">Rp 5.100.000</div>
+            </div>
+            <button onclick="openProductByName('43UG9059')" class="px-3.5 py-2 rounded-xl bg-white text-navy-900 hover:bg-cyan-300 font-extrabold text-xs transition shadow">
+              Cek Unit →
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Kulkas Keluarga -->
+        <div class="card-shine relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white p-5 border border-emerald-400/30 shadow-xl flex flex-col justify-between group">
+          <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-emerald-400/20 blur-2xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-lime-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">KULKAS 2 PINTU</span>
+              <span class="text-[11px] font-extrabold text-emerald-300">1–4 PINTU</span>
+            </div>
+            <h4 class="text-lg font-black leading-snug">POLYTRON PRW 23MNXC</h4>
+            <p class="text-xs text-emerald-200/90 mt-1">Desain 2 pintu modern dengan ruang penyimpanan luas untuk kebutuhan harian.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/15 flex items-end justify-between gap-2">
+            <div>
+              <div class="text-[11px] text-emerald-200/80 font-semibold">Harga Katalog</div>
+              <div class="text-xl font-black text-lime-300">Rp 3.750.000</div>
+            </div>
+            <button onclick="openProductByName('PRW 23MNXC')" class="px-3.5 py-2 rounded-xl bg-white text-navy-900 hover:bg-lime-300 font-extrabold text-xs transition shadow">
+              Cek Unit →
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Pemesanan & Konsultasi WA -->
+        <div class="card-shine relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-950 via-purple-950 to-slate-900 text-white p-5 border border-pink-400/30 shadow-xl flex flex-col justify-between group">
+          <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-pink-500/20 blur-2xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-pink-500 text-white text-[10px] font-black uppercase tracking-wider">LAYANAN TOKO</span>
+              <span class="text-[11px] font-extrabold text-pink-300">GORONTALO</span>
+            </div>
+            <h4 class="text-lg font-black leading-snug">Cek Stok &amp; Pemesanan Langsung</h4>
+            <p class="text-xs text-pink-200/90 mt-1">Hubungi tim TOKO SURYA AGUNG GORONTALO untuk menanyakan ketersediaan unit &amp; pengiriman.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-300">11 Merek Tersedia</span>
+            <a href="https://wa.me/?text=Halo%20TOKO%20SURYA%20AGUNG%20GORONTALO%2C%20saya%20ingin%20menanyakan%20stok%20dan%20harga%20produk%20elektronik." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition shadow">
+              Chat WA →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. FILTERS PANEL (CATEGORIES, BRAND, SPECS)                         -->
+    <!-- =================================================================== -->
+    <section id="catalog-section" class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
+      <!-- Category Pills -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-blue-600"></i> Kategori Produk
+          </span>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="text-slate-400 hidden sm:inline">Total: <strong class="text-slate-700 dark:text-slate-200"><span id="stat-total-products">0</span> Unit</strong> • <strong class="text-cyan-600 dark:text-cyan-400"><span id="stat-total-brands">11</span> Brand</strong></span>
+            <button onclick="resetAllFilters()" class="text-blue-600 dark:text-blue-400 hover:underline font-bold flex items-center gap-1">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i> Reset Semua Filter
+            </button>
+          </div>
+        </div>
+        <div id="category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Primary Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Brand / Merek</label>
+          <select id="brand-filter" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="ALL">Semua Brand</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Rentang Harga</label>
+          <select id="price-filter" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="ALL">Semua Harga</option>
+            <option value="0-3000000">&lt; Rp 3.000.000</option>
+            <option value="3000000-6000000">Rp 3.000.000 - Rp 6.000.000</option>
+            <option value="6000000-10000000">Rp 6.000.000 - Rp 10.000.000</option>
+            <option value="10000000-20000000">Rp 10.000.000 - Rp 20.000.000</option>
+            <option value="20000000-999999999">&gt; Rp 20.000.000</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Urutkan</label>
+          <select id="sort-filter" onchange="applyFilters()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="default">Default (Brand &amp; Kategori)</option>
+            <option value="price-asc">Harga Termurah</option>
+            <option value="price-desc">Harga Termahal</option>
+            <option value="name-asc">Nama / Tipe (A-Z)</option>
+          </select>
+        </div>
+        <div class="flex flex-col justify-end">
+          <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <span class="text-slate-500 dark:text-slate-400 text-xs font-medium">Menampilkan:</span>
+            <span class="font-extrabold text-slate-800 dark:text-white"><span id="result-count">0</span> / <span id="total-count">0</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Filters Bar (4 Columns): Kulkas (1-4 Pintu), TV (Inch), Mesin Cuci (Kg), AC (PK) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <!-- Kulkas Doors Filter (1-4 Pintu) -->
+        <div class="p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50">
+          <label class="flex items-center gap-1.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider mb-1.5">
+            <i data-lucide="columns-2" class="w-3.5 h-3.5"></i> Pintu Kulkas (1–4 Pintu)
+          </label>
+          <select id="doors-filter" onchange="onSpecFilterChange('Kulkas', this.value)" class="w-full rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Semua Jumlah Pintu</option>
+            <option value="1 Pintu">1 Pintu</option>
+            <option value="2 Pintu">2 Pintu</option>
+            <option value="3 Pintu">3 Pintu</option>
+            <option value="4 Pintu">4 Pintu / Multi Door</option>
+          </select>
+        </div>
+
+        <!-- TV Inch Filter -->
+        <div class="p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/50">
+          <label class="flex items-center gap-1.5 text-[11px] font-bold text-blue-700 dark:text-blue-300 uppercase tracking-wider mb-1.5">
+            <i data-lucide="tv" class="w-3.5 h-3.5"></i> Ukuran TV (Inch)
+          </label>
+          <select id="inch-filter" onchange="onSpecFilterChange('TV', this.value)" class="w-full rounded-xl border border-blue-200 dark:border-blue-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="ALL">Semua Ukuran TV</option>
+            <option value="32">32 Inch</option>
+            <option value="40">40 Inch</option>
+            <option value="43">43 Inch</option>
+            <option value="50">50 Inch</option>
+            <option value="55">55 Inch</option>
+            <option value="65">65 Inch</option>
+            <option value="75">75 Inch</option>
+            <option value="85">85 Inch</option>
+            <option value="98">98 Inch</option>
+            <option value="100">100 Inch</option>
+          </select>
+        </div>
+
+        <!-- Washing Machine Kg Filter -->
+        <div class="p-3 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-800/50">
+          <label class="flex items-center gap-1.5 text-[11px] font-bold text-teal-700 dark:text-teal-300 uppercase tracking-wider mb-1.5">
+            <i data-lucide="waves" class="w-3.5 h-3.5"></i> Kapasitas M. Cuci (Kg)
+          </label>
+          <select id="kg-filter" onchange="onSpecFilterChange('Mesin Cuci', this.value)" class="w-full rounded-xl border border-teal-200 dark:border-teal-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="ALL">Semua Kapasitas</option>
+            <option value="6.5-7">6.5 - 7 Kg</option>
+            <option value="8-9.5">8 - 9.5 Kg</option>
+            <option value="10-12">10 - 12 Kg</option>
+            <option value="13-20">13 - 20 Kg</option>
+          </select>
+        </div>
+
+        <!-- AC PK Filter -->
+        <div class="p-3 rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-200/80 dark:border-cyan-800/50">
+          <label class="flex items-center gap-1.5 text-[11px] font-bold text-cyan-700 dark:text-cyan-300 uppercase tracking-wider mb-1.5">
+            <i data-lucide="wind" class="w-3.5 h-3.5"></i> Daya AC (PK)
+          </label>
+          <select id="pk-filter" onchange="onSpecFilterChange('AC', this.value)" class="w-full rounded-xl border border-cyan-200 dark:border-cyan-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            <option value="ALL">Semua Daya AC</option>
+            <option value="0.5">0.5 PK</option>
+            <option value="1">1 PK</option>
+            <option value="1.5">1.5 PK</option>
+            <option value="2">2 PK</option>
+            <option value="3">3 PK</option>
+            <option value="5">5 PK</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Favorites Banner -->
+      <div id="fav-mode-banner" class="hidden rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 px-4 py-2.5 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between">
+        <span class="flex items-center gap-1.5 font-semibold">
+          <i data-lucide="heart" class="w-4 h-4 fill-rose-500 text-rose-500"></i>
+          Menampilkan produk Favorit / Pilihan Saya
+        </span>
+        <button onclick="toggleFavoritesFilter()" class="font-bold underline">Tampilkan Semua</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. PRODUCT SHOWCASE GRID                                            -->
+    <!-- =================================================================== -->
+    <section id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-12 text-center shadow-sm">
+      <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="search-x" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-bold text-slate-800 dark:text-white">Produk tidak ditemukan</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">Coba ubah kata kunci pencarian atau reset filter kategori, brand, pintu, Inch, Kg, atau PK.</p>
+      <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition">
+        Tampilkan Semua Produk
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-900 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-black border border-slate-700 p-1 shrink-0 overflow-hidden sa-glow">
+          <img
+            src="WhatsApp Image 2026-12-15 at 10.46.47 AM_2.jpeg"
+            alt="Logo TOKO SURYA AGUNG GORONTALO"
+            class="store-logo-img w-full h-full object-contain rounded-lg"
+            onerror="handleLogoFallback(this)"
+          />
+        </div>
+        <div>
+          <p class="font-black text-white uppercase tracking-wide">© 2026 TOKO SURYA AGUNG GORONTALO</p>
+          <p class="text-[11px] text-slate-400">Dealer Elektronik Resmi &amp; Katalog Produk</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono text-[11px]">DB: surya_agung_gorontalo_v6</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: Product Detail & Full Specs                                    -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="animate-modal bg-white dark:bg-navy-900 w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="w-7 h-7 rounded-lg bg-black p-0.5 shrink-0 overflow-hidden">
+            <img src="WhatsApp Image 2026-12-15 at 10.46.47 AM_2.jpeg" alt="Logo" class="store-logo-img w-full h-full object-contain rounded" onerror="handleLogoFallback(this)" />
+          </div>
+          <span id="detail-brand-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-navy-900 text-white">BRAND</span>
+          <span id="detail-cat-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Kategori</span>
+          <span id="detail-option-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Option</span>
+        </div>
+        <button onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto p-5 grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Left Column: Image & Print Tag -->
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div id="detail-image-box" class="w-full aspect-square rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden flex items-center justify-center relative">
+            <!-- JS -->
+          </div>
+          <a id="detail-search-img-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 dark:text-blue-400 hover:underline font-semibold flex items-center justify-center gap-1.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-800/60 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Cari Foto Resmi di Google
+          </a>
+          <button onclick="printProductPriceTag()" class="w-full py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Label Harga
+          </button>
+        </div>
+
+        <!-- Right Column: Title, Price, Full Specifications Table & Actions -->
+        <div class="md:col-span-7 flex flex-col justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TOKO SURYA AGUNG GORONTALO</p>
+            <h3 id="detail-name" class="text-2xl font-black text-slate-900 dark:text-white leading-tight mt-0.5">Nama Produk</h3>
+
+            <div class="mt-2 flex flex-wrap items-baseline gap-2.5">
+              <p id="detail-price" class="text-2xl sm:text-3xl font-black text-blue-600 dark:text-cyan-400">Rp 0</p>
+            </div>
+
+            <!-- Specification Table -->
+            <div class="mt-4 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden text-xs">
+              <div class="bg-slate-100 dark:bg-slate-800 px-3.5 py-2.5 font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                <i data-lucide="list-checks" class="w-4 h-4 text-blue-600"></i> Spesifikasi Asli Produk
+              </div>
+              <div id="detail-spec-rows" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <a id="detail-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg">
+              <i data-lucide="message-circle" class="w-4 h-4"></i> Pesan via WhatsApp
+            </a>
+            <button id="detail-fav-btn" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="heart" class="w-4 h-4"></i> Tambah ke Favorit
+            </button>
+            <div id="detail-admin-actions" class="hidden grid grid-cols-2 gap-2 pt-1">
+              <button id="detail-edit-btn" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Produk
+              </button>
+              <button id="detail-delete-btn" class="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Produk
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: Admin Add / Edit Product Form                                  -->
+  <!-- ===================================================================== -->
+  <div id="product-form-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="animate-modal bg-white dark:bg-navy-900 w-full max-w-xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="form-modal-title" class="text-base font-bold">Tambah Produk Baru</h3>
+        <button onclick="closeProductFormModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="product-form" onsubmit="saveProduct(event)" class="p-5 space-y-3.5 overflow-y-auto">
+        <input type="hidden" id="form-product-id" />
+
+        <!-- Brand & Custom Brand Option -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Brand / Merek *</label>
+            <select id="form-brand" onchange="toggleCustomBrandInput()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+            <input id="form-custom-brand" type="text" placeholder="Ketik nama brand baru..." class="hidden mt-2 w-full px-3 py-2 rounded-xl border border-blue-400 bg-blue-50/50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Kategori *</label>
+            <select id="form-category" onchange="toggleCustomCategoryInput()" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+            <input id="form-custom-category" type="text" placeholder="Ketik nama kategori baru..." class="hidden mt-2 w-full px-3 py-2 rounded-xl border border-purple-400 bg-purple-50/50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Nama / Tipe Produk *</label>
+            <input id="form-name" type="text" required placeholder="Contoh: PRW 23MNXC atau 43UG9059" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Harga (Rupiah) *</label>
+            <input id="form-price" type="number" min="0" step="1000" required placeholder="3750000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- Special Options: Kulkas Doors (1-4 Pintu), TV Inch, Mesin Cuci Kg, AC PK -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div>
+            <label class="block text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase mb-1">Pintu Kulkas</label>
+            <select id="form-doors" class="w-full px-2 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="">- Bukan Kulkas -</option>
+              <option value="1 Pintu">1 Pintu</option>
+              <option value="2 Pintu">2 Pintu</option>
+              <option value="3 Pintu">3 Pintu</option>
+              <option value="4 Pintu">4 Pintu</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase mb-1">Inch (TV)</label>
+            <input id="form-inch" type="number" step="1" placeholder="mis: 43" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-teal-600 dark:text-teal-400 uppercase mb-1">Kg (M. Cuci)</label>
+            <input id="form-kg" type="number" step="0.5" placeholder="mis: 8.5" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-cyan-600 dark:text-cyan-400 uppercase mb-1">PK (AC)</label>
+            <input id="form-pk" type="number" step="0.5" placeholder="mis: 1.5" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Kapasitas / Daya / Dimensi</label>
+            <input id="form-capacity" type="text" placeholder="Contoh: 220 Liter / 130 Watt" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Garansi Resmi</label>
+            <input id="form-warranty" type="text" placeholder="Contoh: 10 Tahun Kompresor / 5 Tahun Panel" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1">Spesifikasi Teknis Lengkap</label>
+          <textarea id="form-spec" rows="3" placeholder="Contoh: 4K UHD Google TV, HDR10, Dolby Audio, Bluetooth 5.0, Dual Band Wi-Fi, 3x HDMI, 2x USB..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase">URL Foto Resmi Brand (Opsional)</label>
+            <a id="form-google-img-link" href="#" target="_blank" rel="noopener noreferrer" onclick="updateFormSearchLink()" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+              <i data-lucide="external-link" class="w-3 h-3"></i> Cari Gambar
+            </a>
+          </div>
+          <input id="form-image" type="url" placeholder="https://contoh-situs-brand.com/gambar.jpg" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <button type="button" onclick="closeProductFormModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition shadow">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: Admin Add Brand & Category Manager                             -->
+  <!-- ===================================================================== -->
+  <div id="brand-cat-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="animate-modal bg-white dark:bg-navy-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="text-base font-bold">Tambah Brand &amp; Kategori Baru</h3>
+        <button onclick="closeBrandCategoryModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-5">
+        <form onsubmit="handleAddCustomBrand(event)" class="space-y-2">
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase">Tambah Brand / Merek Baru</label>
+          <div class="flex gap-2">
+            <input id="new-brand-name" type="text" required placeholder="Contoh: SAMSUNG, DAIKIN, GREE, MIYAKO..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Tambah</button>
+          </div>
+        </form>
+
+        <form onsubmit="handleAddCustomCategory(event)" class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase">Tambah Kategori Baru</label>
+          <div class="flex gap-2">
+            <input id="new-category-name" type="text" required placeholder="Contoh: Kipas Angin, Dispenser, Freezer, Showcase..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold">Tambah</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: Admin Store Logo Manager                                       -->
+  <!-- ===================================================================== -->
+  <div id="logo-manager-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="animate-modal bg-white dark:bg-navy-900 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="text-base font-bold">Logo Asli TOKO SURYA AGUNG GORONTALO</h3>
+        <button onclick="closeLogoManagerModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-center">
+        <div class="w-32 h-32 mx-auto rounded-2xl bg-black border border-slate-700 p-2 flex items-center justify-center shadow-lg">
+          <img
+            src="WhatsApp Image 2026-12-15 at 10.46.47 AM_2.jpeg"
+            alt="Logo Toko"
+            class="store-logo-img w-full h-full object-contain rounded-xl"
+            onerror="handleLogoFallback(this)"
+          />
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Secara default website menampilkan file logo asli <span class="font-mono text-slate-700 dark:text-slate-200">WhatsApp Image 2026-12-15 at 10.46.47 AM_2.jpeg</span>. Anda juga dapat mengunggah ulang file gambar logo asli dari perangkat agar tersimpan permanen di browser.
+        </p>
+        <div class="flex flex-col gap-2">
+          <label class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer transition flex items-center justify-center gap-2">
+            <i data-lucide="upload" class="w-4 h-4"></i> Upload File Gambar Logo Asli (.jpg / .png)
+            <input type="file" accept="image/*" class="hidden" onchange="handleUploadStoreLogo(event)" />
+          </label>
+          <button onclick="resetStoreLogoToFile()" class="w-full py-2 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+            Gunakan File Default (WhatsApp Image 2026-12-15...)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Custom Confirm Dialog -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[120] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="animate-modal bg-white dark:bg-navy-900 w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-5 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-600 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900 dark:text-white">Konfirmasi</h3>
+      <p id="confirm-message" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Apakah Anda yakin?</p>
+      <div class="grid grid-cols-2 gap-2 mt-5">
+        <button onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold transition">Batal</button>
+        <button id="confirm-ok-btn" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold transition">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. LOGO ASLI TOKO & FALLBACK PRESISI
+    // =========================================================================
+    const DEFAULT_LOGO_FILE = 'WhatsApp Image 2026-12-15 at 10.46.47 AM_2.jpeg';
+    const LOGO_STORAGE_KEY = 'surya_agung_logo_data_v6';
+
+    function getFallbackLogoDataURI() {
+      const svg = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="200" fill="#000000"/>
+        <defs>
+          <linearGradient id="gArc" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+          <linearGradient id="gTri" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+          <linearGradient id="gSTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+          <linearGradient id="gSBot" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#facc15"/><stop offset="55%" stop-color="#f97316"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+          <linearGradient id="gALeft" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#d9f99d"/><stop offset="50%" stop-color="#84cc16"/><stop offset="100%" stop-color="#16a34a"/></linearGradient>
+          <linearGradient id="gARight" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#facc15"/><stop offset="45%" stop-color="#f97316"/><stop offset="100%" stop-color="#db2777"/></linearGradient>
+        </defs>
+        <path d="M52 108 C14 96, 18 24, 100 20 C182 24, 186 96, 152 108 C176 92, 168 38, 100 34 C34 38, 28 92, 52 108 Z" fill="url(#gArc)"/>
+        <polygon points="102,42 132,90 72,90" fill="url(#gTri)"/>
+        <path d="M98 98 H70 L50 132 H76 L62 158 H36 L26 176 H84 L104 140 H78 L98 98 Z" fill="url(#gSTop)"/>
+        <path d="M104 140 H86 L68 168 H30 L24 178 H84 L108 136 Z" fill="url(#gSBot)"/>
+        <path d="M108 118 H88 L76 140 H96 Z" fill="#ec4899"/>
+        <polygon points="108,96 124,96 124,174 108,174" fill="url(#gALeft)"/>
+        <polygon points="126,96 142,96 178,174 156,174 126,112" fill="url(#gARight)"/>
+        <polygon points="126,142 162,142 170,158 126,158" fill="#ec4899"/>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function handleLogoFallback(imgEl) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.src = getFallbackLogoDataURI();
+    }
+
+    function applyStoreLogos() {
+      const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+      const src = savedLogo || DEFAULT_LOGO_FILE;
+      document.querySelectorAll('.store-logo-img').forEach(img => {
+        delete img.dataset.fallbackApplied;
+        img.src = src;
+      });
+    }
+
+    function handleUploadStoreLogo(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, reader.result);
+          applyStoreLogos();
+          showToast('Logo asli toko berhasil disimpan permanen!', 'success');
+        } catch (e) {
+          showToast('Ukuran file logo terlalu besar untuk penyimpanan lokal.', 'error');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetStoreLogoToFile() {
+      localStorage.removeItem(LOGO_STORAGE_KEY);
+      applyStoreLogos();
+      showToast('Menggunakan file logo default toko.', 'info');
+    }
+
+    // =========================================================================
+    // 2. HERO CAROUSEL
+    // =========================================================================
+    let currentSlideIdx = 0;
+    const totalSlides = 3;
+
+    function setHeroSlide(idx) {
+      currentSlideIdx = (idx + totalSlides) % totalSlides;
+      document.querySelectorAll('.hero-slide').forEach((el, i) => {
+        el.classList.toggle('hidden', i !== currentSlideIdx);
+      });
+      document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        if (i === currentSlideIdx) {
+          dot.className = 'hero-dot h-2.5 w-8 rounded-full bg-cyan-400 transition-all';
+        } else {
+          dot.className = 'hero-dot h-2.5 w-2.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all';
+        }
+      });
+    }
+
+    function nextHeroSlide() { setHeroSlide(currentSlideIdx + 1); }
+    function prevHeroSlide() { setHeroSlide(currentSlideIdx - 1); }
+
+    function activateCategoryFilter(cat) {
+      selectCategory(cat);
+      document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openProductByName(nameQuery) {
+      const found = products.find(p => p.name.toLowerCase().includes(nameQuery.toLowerCase()));
+      if (found) openDetailModal(found.id);
+    }
+
+    // =========================================================================
+    // 3. DATA STORAGE V6, BRANDS, CATEGORIES & REFERENSI HARGA TERBARU
+    // =========================================================================
+    const STORAGE_KEY = 'surya_agung_gorontalo_v6';
+    const FAV_KEY = 'surya_agung_favorites_v6';
+    const ROLE_KEY = 'surya_agung_role_v6';
+    const THEME_KEY = 'surya_agung_theme_v6';
+    const CUSTOM_BRANDS_KEY = 'surya_agung_brands_v6';
+    const CUSTOM_CATS_KEY = 'surya_agung_cats_v6';
+
+    const BASE_BRANDS = [
+      'POLYTRON', 'AQUA', 'PANASONIC', 'HITACHI', 'TCL',
+      'LG', 'HISENSE', 'SHARP', 'MIDEA', 'TOSHIBA', 'BESTLIFE/AUXINDO'
+    ];
+    const BASE_CATEGORIES = ['TV', 'Kulkas', 'Mesin Cuci', 'AC', 'Speaker'];
+
+    const DEFAULT_PRODUCTS_RAW = [
+      // POLYTRON - TV
+      { brand: 'POLYTRON', category: 'TV', name: '32RG9059', price: 3100000, inch: 32 },
+      { brand: 'POLYTRON', category: 'TV', name: '43RG9059', price: 4500000, inch: 43 },
+      { brand: 'POLYTRON', category: 'TV', name: '43UG9059', price: 5100000, inch: 43 },
+      { brand: 'POLYTRON', category: 'TV', name: '50UG9059', price: 6500000, inch: 50 },
+      { brand: 'POLYTRON', category: 'TV', name: '55UG9059', price: 7500000, inch: 55 },
+      { brand: 'POLYTRON', category: 'TV', name: '65UG5059', price: 9750000, inch: 65 },
+      { brand: 'POLYTRON', category: 'TV', name: '75UG5059', price: 13500000, inch: 75 },
+      { brand: 'POLYTRON', category: 'TV', name: '100QV9529', price: 37500000, inch: 100 },
+
+      // POLYTRON - Kulkas
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRB 159', price: 2050000, doors: '1 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRB 179', price: 2375000, doors: '1 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRB 186RS', price: 2400000, doors: '1 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRB 18CRX', price: 2575000, doors: '1 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRB 189', price: 2400000, doors: '1 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRB 187', price: 2400000, doors: '1 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRB 219', price: 3500000, doors: '2 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRB 200', price: 3400000, doors: '2 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRW 23MNXC', price: 3750000, doors: '2 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRW 25MNXC', price: 3975000, doors: '2 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRW 29HB', price: 4450000, doors: '2 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRM 491X', price: 6500000, doors: '2 Pintu' },
+      { brand: 'POLYTRON', category: 'Kulkas', name: 'PRS 551X', price: 10850000, doors: '4 Pintu' },
+
+      // POLYTRON - Mesin Cuci
+      { brand: 'POLYTRON', category: 'Mesin Cuci', name: 'PWM 8073', price: 1850000, kg: 8 },
+      { brand: 'POLYTRON', category: 'Mesin Cuci', name: 'PWM 8076', price: 1875000, kg: 8 },
+      { brand: 'POLYTRON', category: 'Mesin Cuci', name: 'PWM 7073', price: 1700000, kg: 7 },
+      { brand: 'POLYTRON', category: 'Mesin Cuci', name: 'PWM 9072', price: 1900000, kg: 9 },
+      { brand: 'POLYTRON', category: 'Mesin Cuci', name: 'PWM 1072', price: 2050000, kg: 10 },
+      { brand: 'POLYTRON', category: 'Mesin Cuci', name: 'PWM 1403', price: 2500000, kg: 14 },
+      { brand: 'POLYTRON', category: 'Mesin Cuci', name: 'PAW 7028', price: 2850000, kg: 7 },
+      { brand: 'POLYTRON', category: 'Mesin Cuci', name: 'PAW 8028', price: 3100000, kg: 8 },
+      { brand: 'POLYTRON', category: 'Mesin Cuci', name: 'PAW 1028', price: 3750000, kg: 10 },
+
+      // POLYTRON - Speaker
+      { brand: 'POLYTRON', category: 'Speaker', name: 'PAS 8BF22', price: 2400000 },
+      { brand: 'POLYTRON', category: 'Speaker', name: 'PAS 10DF22', price: 3450000 },
+      { brand: 'POLYTRON', category: 'Speaker', name: 'PAS 10DK38', price: 4450000 },
+      { brand: 'POLYTRON', category: 'Speaker', name: 'PAS 10DK39', price: 4550000 },
+      { brand: 'POLYTRON', category: 'Speaker', name: 'PAS 10DK29', price: 3750000 },
+      { brand: 'POLYTRON', category: 'Speaker', name: 'PAS PRO 12F3', price: 3100000 },
+      { brand: 'POLYTRON', category: 'Speaker', name: 'PAS PRO 15F5', price: 3200000 },
+
+      // AQUA - TV Google TV
+      { brand: 'AQUA', category: 'TV', name: 'AQT 32Q80GFX', price: 3300000, inch: 32 },
+      { brand: 'AQUA', category: 'TV', name: '43T60GFX', price: 4750000, inch: 43 },
+      { brand: 'AQUA', category: 'TV', name: '50T60GFX', price: 5750000, inch: 50 },
+      { brand: 'AQUA', category: 'TV', name: 'AQT 55Q80GUX', price: 7750000, inch: 55 },
+      { brand: 'AQUA', category: 'TV', name: 'AQT 65Q80GUX', price: 10550000, inch: 65 },
+      { brand: 'AQUA', category: 'TV', name: 'AQT 75Q80GUX', price: 13500000, inch: 75 },
+      { brand: 'AQUA', category: 'TV', name: 'AQT 85Q80GUX', price: 20000000, inch: 85 },
+      { brand: 'AQUA', category: 'TV', name: 'AQT 98S90EUX', price: 40000000, inch: 98 },
+      { brand: 'AQUA', category: 'TV', name: 'AQT 100S90FUX', price: 43000000, inch: 100 },
+
+      // AQUA - Kulkas
+      { brand: 'AQUA', category: 'Kulkas', name: 'AQR D 185', price: 2000000, doors: '1 Pintu' },
+      { brand: 'AQUA', category: 'Kulkas', name: 'AQR D 205', price: 2200000, doors: '1 Pintu' },
+      { brand: 'AQUA', category: 'Kulkas', name: 'AQR D 225', price: 2400000, doors: '1 Pintu' },
+      { brand: 'AQUA', category: 'Kulkas', name: 'AQR DTM 248', price: 3200000, doors: '2 Pintu' },
+      { brand: 'AQUA', category: 'Kulkas', name: 'AQR DTM 268', price: 3400000, doors: '2 Pintu' },
+      { brand: 'AQUA', category: 'Kulkas', name: 'AQR DTM 288', price: 3700000, doors: '2 Pintu' },
+      { brand: 'AQUA', category: 'Kulkas', name: 'AQR DTM 265RAP', price: 3700000, doors: '2 Pintu' },
+      { brand: 'AQUA', category: 'Kulkas', name: 'AQR DTM 285RAP', price: 4000000, doors: '2 Pintu' },
+      { brand: 'AQUA', category: 'Kulkas', name: 'AQR DTM305RAP', price: 4600000, doors: '2 Pintu' },
+
+      // AQUA - Mesin Cuci
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'QW 7031HT', price: 1700000, kg: 7 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'QW 8031HT', price: 1900000, kg: 8 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'QW 9031HT', price: 2100000, kg: 9 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'QW 1030HT', price: 2500000, kg: 10 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'QW 2070HT', price: 4500000, kg: 20 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'AQW 77', price: 2650000, kg: 7 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'AQW 88', price: 3000000, kg: 8 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'AQW 98', price: 3350000, kg: 9 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'FQW 720BF', price: 5200000, kg: 7 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'FQW 850BF', price: 5750000, kg: 8.5 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'FQW 950BF', price: 7000000, kg: 9.5 },
+      { brand: 'AQUA', category: 'Mesin Cuci', name: 'FQW 1160DF', price: 9000000, kg: 11 },
+
+      // PANASONIC - TV
+      { brand: 'PANASONIC', category: 'TV', name: '32NS 500G', price: 2950000, inch: 32 },
+      { brand: 'PANASONIC', category: 'TV', name: '43NS 500G', price: 4500000, inch: 43 },
+      { brand: 'PANASONIC', category: 'TV', name: '43FX 600G', price: 4850000, inch: 43 },
+      { brand: 'PANASONIC', category: 'TV', name: '43NX 600G', price: 5950000, inch: 43 },
+      { brand: 'PANASONIC', category: 'TV', name: '50NX 600G', price: 8250000, inch: 50 },
+      { brand: 'PANASONIC', category: 'TV', name: '55NX 600G', price: 9250000, inch: 55 },
+      { brand: 'PANASONIC', category: 'TV', name: '65NX 600G', price: 11500000, inch: 65 },
+
+      // PANASONIC - Mesin Cuci
+      { brand: 'PANASONIC', category: 'Mesin Cuci', name: 'NAW 80FCV', price: 2800000, kg: 8 },
+      { brand: 'PANASONIC', category: 'Mesin Cuci', name: 'NAW 76BBZ', price: 2250000, kg: 7.5 },
+      { brand: 'PANASONIC', category: 'Mesin Cuci', name: 'NAW 90BBZ', price: 2500000, kg: 9 },
+      { brand: 'PANASONIC', category: 'Mesin Cuci', name: 'NAW 150 FCV', price: 3950000, kg: 15 },
+      { brand: 'PANASONIC', category: 'Mesin Cuci', name: 'NAF 70JSZ1H', price: 3650000, kg: 7 },
+      { brand: 'PANASONIC', category: 'Mesin Cuci', name: 'NAF 80JSZ1H', price: 3850000, kg: 8 },
+      { brand: 'PANASONIC', category: 'Mesin Cuci', name: 'NAF 90JSZ1H', price: 4350000, kg: 9 },
+      { brand: 'PANASONIC', category: 'Mesin Cuci', name: 'NAF 10JSZ1H', price: 4500000, kg: 10 },
+
+      // PANASONIC - Speaker
+      { brand: 'PANASONIC', category: 'Speaker', name: 'MAX 9000', price: 10350000 },
+
+      // PANASONIC - Kulkas
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NR AF 191SH', price: 2950000, doors: '1 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NR AF 191 SPK', price: 2950000, doors: '1 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRTC 201 BUKD', price: 4800000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRTC 200 BUND', price: 4350000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRBB 272 QPK', price: 6650000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRBB 272 QP', price: 6650000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRBB 271 QP', price: 6650000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRBB 332 QP', price: 7450000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRBB 332 QPK', price: 7450000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRBB 252 QP', price: 6250000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRBB 252 QPK', price: 6250000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRBB 211 BUKD', price: 5000000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRBN 200 VH', price: 4250000, doors: '2 Pintu' },
+      { brand: 'PANASONIC', category: 'Kulkas', name: 'NRTC 210 BUND', price: 4550000, doors: '2 Pintu' },
+
+      // HITACHI - Kulkas
+      { brand: 'HITACHI', category: 'Kulkas', name: 'HRTN5230MXID', price: 5340000, doors: '2 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'HRTN5255MFBBKID', price: 5660000, doors: '2 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'HRTN6408SBBKID', price: 8460000, doors: '2 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'HRTN6443SBBKID', price: 8860000, doors: '2 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'HRSN9552DXID', price: 11130000, doors: '2 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'HRSN9552DGWID', price: 11590000, doors: '2 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'HRSN9713ESXID', price: 17010000, doors: '2 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'HRSN9713ESABKID', price: 17870000, doors: '2 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'R-BG41PGD6XXGR', price: 12610000, doors: '2 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'R-WB64VGD0GBK', price: 24260000, doors: '4 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'R-WB64VGD0XMIR', price: 30220000, doors: '4 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'R-WB700PGD2GCK', price: 26870000, doors: '4 Pintu' },
+      { brand: 'HITACHI', category: 'Kulkas', name: 'R-WB70VGD3XMIR', price: 36240000, doors: '4 Pintu' },
+
+      // HITACHI - Mesin Cuci
+      { brand: 'HITACHI', category: 'Mesin Cuci', name: 'LTT HOJWT PFB', price: 4530000, kg: 10 },
+      { brand: 'HITACHI', category: 'Mesin Cuci', name: 'LTT12JWTMRG', price: 4750000, kg: 12 },
+      { brand: 'HITACHI', category: 'Mesin Cuci', name: 'LTL09MV00GG', price: 4420000, kg: 9 },
+      { brand: 'HITACHI', category: 'Mesin Cuci', name: 'BD-802HVOS', price: 6070000, kg: 8 },
+      { brand: 'HITACHI', category: 'Mesin Cuci', name: 'BD-904HVOS', price: 6400000, kg: 9 },
+
+      // TCL - TV
+      { brand: 'TCL', category: 'TV', name: '43A400PRO', price: 8250000, inch: 43 },
+      { brand: 'TCL', category: 'TV', name: '43P7L', price: 5150000, inch: 43 },
+      { brand: 'TCL', category: 'TV', name: '50P7L', price: 6500000, inch: 50 },
+      { brand: 'TCL', category: 'TV', name: '55P7L', price: 8250000, inch: 55 },
+      { brand: 'TCL', category: 'TV', name: '65T61C', price: 10500000, inch: 65 },
+      { brand: 'TCL', category: 'TV', name: '75T61C', price: 13550000, inch: 75 },
+      { brand: 'TCL', category: 'TV', name: '85P7L', price: 21500000, inch: 85 },
+
+      // TCL - Mesin Cuci
+      { brand: 'TCL', category: 'Mesin Cuci', name: 'TWT76-20S', price: 1700000, kg: 7 },
+      { brand: 'TCL', category: 'Mesin Cuci', name: 'TWT85-F20A', price: 1700000, kg: 8.5 },
+      { brand: 'TCL', category: 'Mesin Cuci', name: 'TWT95-F20A', price: 1800000, kg: 9.5 },
+      { brand: 'TCL', category: 'Mesin Cuci', name: 'TWT106-20S', price: 2300000, kg: 10 },
+      { brand: 'TCL', category: 'Mesin Cuci', name: 'TWA85-20GM', price: 2650000, kg: 8.5 },
+      { brand: 'TCL', category: 'Mesin Cuci', name: 'TWF95-P11DG', price: 5500000, kg: 9.5 },
+
+      // TCL - Kulkas
+      { brand: 'TCL', category: 'Kulkas', name: 'P580CD', price: 10500000, doors: '4 Pintu' },
+      { brand: 'TCL', category: 'Kulkas', name: 'P510CD', price: 9400000, doors: '4 Pintu' },
+      { brand: 'TCL', category: 'Kulkas', name: 'P650SBS', price: 8100000, doors: '2 Pintu' },
+      { brand: 'TCL', category: 'Kulkas', name: 'F235-A50', price: 3000000, doors: '2 Pintu' },
+
+      // LG - Kulkas
+      { brand: 'LG', category: 'Kulkas', name: 'GCFB507PLAM', price: 10500000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GC-B 257 SQVL', price: 13850000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GC-M 257 SQVS', price: 13800000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GC-V 24 FFCHB', price: 23800000, doors: '4 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GC-Q 257 SGVL', price: 20500000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GN-B 392 PGFB', price: 8250000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GN-B 332 PGFB', price: 7200000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GN-F 372 PXAK', price: 8500000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GN-B 262 PQSF', price: 5750000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GN-B 242 PFSF', price: 5300000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GN-B 222 SFQF', price: 4250000, doors: '2 Pintu' },
+      { brand: 'LG', category: 'Kulkas', name: 'GN-B 202 SFIF', price: 4150000, doors: '2 Pintu' },
+
+      // LG - Mesin Cuci
+      { brand: 'LG', category: 'Mesin Cuci', name: 'P1200RT', price: 4100000, kg: 12 },
+      { brand: 'LG', category: 'Mesin Cuci', name: 'T2185NBTS', price: 3300000, kg: 8.5 },
+      { brand: 'LG', category: 'Mesin Cuci', name: 'T2109NBTM', price: 3400000, kg: 9 },
+      { brand: 'LG', category: 'Mesin Cuci', name: 'F2515SNEW1', price: 11500000, kg: 15 },
+      { brand: 'LG', category: 'Mesin Cuci', name: 'WT1410NHEG', price: 27950000, kg: 14 },
+
+      // LG - TV
+      { brand: 'LG', category: 'TV', name: '32LB655', price: 3150000, inch: 32 },
+      { brand: 'LG', category: 'TV', name: '43NU835', price: 4900000, inch: 43 },
+      { brand: 'LG', category: 'TV', name: '50QNED70', price: 7200000, inch: 50 },
+      { brand: 'LG', category: 'TV', name: '50NU835', price: 6300000, inch: 50 },
+      { brand: 'LG', category: 'TV', name: '55NU835', price: 8600000, inch: 55 },
+      { brand: 'LG', category: 'TV', name: '65QNED86BSA', price: 18750000, inch: 65 },
+      { brand: 'LG', category: 'TV', name: '75QNED70BSA', price: 19800000, inch: 75 },
+      { brand: 'LG', category: 'TV', name: '85QNED70BSA', price: 29750000, inch: 85 },
+      { brand: 'LG', category: 'TV', name: '85NU855BPSA', price: 28800000, inch: 85 },
+      { brand: 'LG', category: 'TV', name: '100QNED86', price: 42250000, inch: 100 },
+
+      // HISENSE - TV
+      { brand: 'HISENSE', category: 'TV', name: '32A4Q FHD', price: 2850000, inch: 32 },
+      { brand: 'HISENSE', category: 'TV', name: '32Q5S FHD QLED', price: 3200000, inch: 32 },
+      { brand: 'HISENSE', category: 'TV', name: '40Q5S FHD QLED', price: 4100000, inch: 40 },
+      { brand: 'HISENSE', category: 'TV', name: '43A4Q FHD', price: 4250000, inch: 43 },
+      { brand: 'HISENSE', category: 'TV', name: '50Q5S FHD QLED', price: 5500000, inch: 50 },
+      { brand: 'HISENSE', category: 'TV', name: '50A6Q UHD', price: 6000000, inch: 50 },
+      { brand: 'HISENSE', category: 'TV', name: '55A6Q UHD', price: 7250000, inch: 55 },
+      { brand: 'HISENSE', category: 'TV', name: '55U6S MINILED', price: 9500000, inch: 55 },
+      { brand: 'HISENSE', category: 'TV', name: '65A6Q UHD', price: 8750000, inch: 65 },
+      { brand: 'HISENSE', category: 'TV', name: '65U6S MINILED', price: 13000000, inch: 65 },
+      { brand: 'HISENSE', category: 'TV', name: '75A6Q UHD', price: 12500000, inch: 75 },
+      { brand: 'HISENSE', category: 'TV', name: '75Q6Q QLED', price: 14000000, inch: 75 },
+      { brand: 'HISENSE', category: 'TV', name: '75U6S MINILED', price: 16500000, inch: 75 },
+      { brand: 'HISENSE', category: 'TV', name: '85Q6Q QLED', price: 20000000, inch: 85 },
+      { brand: 'HISENSE', category: 'TV', name: '85UR8S RGB MINILED', price: 30000000, inch: 85 },
+
+      // HISENSE - Mesin Cuci
+      { brand: 'HISENSE', category: 'Mesin Cuci', name: 'WS80K10 8KG', price: 1700000, kg: 8 },
+      { brand: 'HISENSE', category: 'Mesin Cuci', name: 'WS90K10 9KG', price: 1800000, kg: 9 },
+      { brand: 'HISENSE', category: 'Mesin Cuci', name: 'WSHS1210UB 10KG', price: 2200000, kg: 10 },
+      { brand: 'HISENSE', category: 'Mesin Cuci', name: 'WSHS1213UB 12KG', price: 2350000, kg: 12 },
+      { brand: 'HISENSE', category: 'Mesin Cuci', name: 'WTAG805T 8KG', price: 2500000, kg: 8 },
+      { brand: 'HISENSE', category: 'Mesin Cuci', name: 'WTF80F3 8KG', price: 2850000, kg: 8 },
+      { brand: 'HISENSE', category: 'Mesin Cuci', name: 'WFQP8523 8KG', price: 4750000, kg: 8 },
+
+      // HISENSE - AC
+      { brand: 'HISENSE', category: 'AC', name: 'AN05CDG (0.5PK Split)', price: 3650000, pk: 0.5 },
+      { brand: 'HISENSE', category: 'AC', name: 'AI06KCG (0.5PK Split)', price: 5000000, pk: 0.5 },
+      { brand: 'HISENSE', category: 'AC', name: 'AN09CDG (1PK Split)', price: 4000000, pk: 1 },
+      { brand: 'HISENSE', category: 'AC', name: 'AI09KCG (1PK Split)', price: 5250000, pk: 1 },
+      { brand: 'HISENSE', category: 'AC', name: 'AN12CDG (1.5PK Split)', price: 5700000, pk: 1.5 },
+      { brand: 'HISENSE', category: 'AC', name: 'AN18CDG (2PK Split)', price: 7550000, pk: 2 },
+      { brand: 'HISENSE', category: 'AC', name: 'AUF24CRG Standing (3PK)', price: 14500000, pk: 3 },
+      { brand: 'HISENSE', category: 'AC', name: 'AUF48CRG Standing (5PK)', price: 24000000, pk: 5 },
+
+      // HISENSE - Kulkas
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RR68D4IGN', price: 1550000, doors: '1 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RT219D4IBN', price: 3250000, doors: '2 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RT266D4IBN', price: 3450000, doors: '2 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RT318N4IGN', price: 4350000, doors: '2 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RT415N3ES', price: 6000000, doors: '2 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RS599N4ISN', price: 6500000, doors: '2 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RS708N4IBN', price: 7500000, doors: '2 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RS708N4IWU', price: 9000000, doors: '2 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RQ626D4IBN', price: 9250000, doors: '4 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RQ628N4IWU', price: 10250000, doors: '4 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RQ788N4IWKUS', price: 17500000, doors: '4 Pintu' },
+      { brand: 'HISENSE', category: 'Kulkas', name: 'RQ640P5GB', price: 19000000, doors: '4 Pintu' },
+
+      // SHARP - TV
+      { brand: 'SHARP', category: 'TV', name: '2T C32JJ5000I', price: 3000000, inch: 32 },
+      { brand: 'SHARP', category: 'TV', name: '2T C43JJ5000I', price: 4400000, inch: 43 },
+      { brand: 'SHARP', category: 'TV', name: '4T C50JJ5000I', price: 6500000, inch: 50 },
+      { brand: 'SHARP', category: 'TV', name: '4T C55JJ6000I', price: 7500000, inch: 55 },
+      { brand: 'SHARP', category: 'TV', name: '4T C65JJ5000I', price: 9300000, inch: 65 },
+
+      // SHARP - Mesin Cuci
+      { brand: 'SHARP', category: 'Mesin Cuci', name: 'ES T65NT', price: 1750000, kg: 6.5 },
+      { brand: 'SHARP', category: 'Mesin Cuci', name: 'ES T90MW', price: 2350000, kg: 9 },
+      { brand: 'SHARP', category: 'Mesin Cuci', name: 'ES T85NT', price: 2400000, kg: 8.5 },
+      { brand: 'SHARP', category: 'Mesin Cuci', name: 'ES T1290WA', price: 3550000, kg: 12 },
+      { brand: 'SHARP', category: 'Mesin Cuci', name: 'ES M7000P GG', price: 3000000, kg: 7 },
+      { brand: 'SHARP', category: 'Mesin Cuci', name: 'ES M8500XT', price: 4000000, kg: 8.5 },
+      { brand: 'SHARP', category: 'Mesin Cuci', name: 'ES M9500XT', price: 4300000, kg: 9.5 },
+      { brand: 'SHARP', category: 'Mesin Cuci', name: 'ES M1050XT', price: 4750000, kg: 10.5 },
+
+      // SHARP - Speaker
+      { brand: 'SHARP', category: 'Speaker', name: 'CBOX PROX 12UBB', price: 2400000 },
+      { brand: 'SHARP', category: 'Speaker', name: 'CBOX SAS28', price: 2600000 },
+      { brand: 'SHARP', category: 'Speaker', name: 'CBOX SPRO22MP', price: 3200000 },
+
+      // SHARP - Kulkas
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ N163D', price: 2050000, doors: '1 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ N183D', price: 2300000, doors: '1 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ N193D', price: 2400000, doors: '1 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ X198W', price: 2550000, doors: '1 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ 195MN', price: 3150000, doors: '2 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ 236MN', price: 3350000, doors: '2 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ 236MG', price: 3550000, doors: '2 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ 316MN', price: 4000000, doors: '2 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ 356SI', price: 4750000, doors: '2 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ 326GI', price: 5200000, doors: '2 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ 426GI', price: 6150000, doors: '2 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ 456SI', price: 6400000, doors: '2 Pintu' },
+      { brand: 'SHARP', category: 'Kulkas', name: 'SJ IG571PG', price: 8750000, doors: '2 Pintu' },
+
+      // MIDEA - AC
+      { brand: 'MIDEA', category: 'AC', name: 'MSFT05CRN8 (0.5PK)', price: 3750000, pk: 0.5 },
+      { brand: 'MIDEA', category: 'AC', name: 'MSFQ05CRN8 (0.5PK)', price: 3900000, pk: 0.5 },
+      { brand: 'MIDEA', category: 'AC', name: 'MSFT09CRN8 (1PK)', price: 4250000, pk: 1 },
+      { brand: 'MIDEA', category: 'AC', name: 'MSFQ09CRN8 (1PK)', price: 4500000, pk: 1 },
+      { brand: 'MIDEA', category: 'AC', name: 'MSAF12CRN2X (1.5PK)', price: 5800000, pk: 1.5 },
+      { brand: 'MIDEA', category: 'AC', name: 'MSFQ18CRN (2PK)', price: 7800000, pk: 2 },
+
+      // MIDEA - Mesin Cuci
+      { brand: 'MIDEA', category: 'Mesin Cuci', name: 'MA512W150', price: 5750000, kg: 15 },
+      { brand: 'MIDEA', category: 'Mesin Cuci', name: 'MA512W130', price: 5250000, kg: 13 },
+      { brand: 'MIDEA', category: 'Mesin Cuci', name: 'MTEW70RD', price: 1700000, kg: 7 },
+      { brand: 'MIDEA', category: 'Mesin Cuci', name: 'MTEW80RD', price: 1850000, kg: 8 },
+
+      // MIDEA - Kulkas
+      { brand: 'MIDEA', category: 'Kulkas', name: 'MDRT385MTB30', price: 3650000, doors: '2 Pintu' },
+      { brand: 'MIDEA', category: 'Kulkas', name: 'MDRT611EFV50ID', price: 6400000, doors: '2 Pintu' },
+      { brand: 'MIDEA', category: 'Kulkas', name: 'MDRS 715FGF30', price: 7000000, doors: '2 Pintu' },
+      { brand: 'MIDEA', category: 'Kulkas', name: 'MDRF550FGF28', price: 8750000, doors: '4 Pintu' },
+      { brand: 'MIDEA', category: 'Kulkas', name: 'MDRS712FIE61WI', price: 8900000, doors: '2 Pintu' },
+
+      // TOSHIBA - Mesin Cuci
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'AWDUM1600', price: 5900000, kg: 15 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'AWM901', price: 3100000, kg: 8 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'AWM801', price: 2900000, kg: 7 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'TWT21BU95UWN', price: 5400000, kg: 8.5 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'TWT21BU105UWN', price: 5950000, kg: 9.5 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'TWT21BU115UWN', price: 6350000, kg: 10.5 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'TWDT21BU140UWN', price: 10250000, kg: 13 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'VHH75MN', price: 1750000, kg: 6.5 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'VHH85MN', price: 1950000, kg: 7.5 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'VHH95MN', price: 2150000, kg: 8.5 },
+      { brand: 'TOSHIBA', category: 'Mesin Cuci', name: 'VHM100MN', price: 2250000, kg: 9 },
+
+      // TOSHIBA - Kulkas
+      { brand: 'TOSHIBA', category: 'Kulkas', name: 'GRRS600WIPMF', price: 8900000, doors: '2 Pintu' },
+      { brand: 'TOSHIBA', category: 'Kulkas', name: 'GRRS780WEPMF', price: 10750000, doors: '2 Pintu' },
+      { brand: 'TOSHIBA', category: 'Kulkas', name: 'GRRF611WIPMF', price: 10500000, doors: '4 Pintu' },
+      { brand: 'TOSHIBA', category: 'Kulkas', name: 'GRRS910WIPMF', price: 16250000, doors: '2 Pintu' },
+      { brand: 'TOSHIBA', category: 'Kulkas', name: 'GRB22ISP', price: 3600000, doors: '2 Pintu' },
+      { brand: 'TOSHIBA', category: 'Kulkas', name: 'GRRT270WEPMF', price: 4250000, doors: '2 Pintu' },
+
+      // BESTLIFE / AUXINDO - AC
+      { brand: 'BESTLIFE/AUXINDO', category: 'AC', name: 'Standar 0.5 PK', price: 3500000, pk: 0.5 },
+      { brand: 'BESTLIFE/AUXINDO', category: 'AC', name: 'Portable 0.5 PK', price: 4000000, pk: 0.5 },
+      { brand: 'BESTLIFE/AUXINDO', category: 'AC', name: 'Standar 1 PK', price: 4000000, pk: 1 },
+      { brand: 'BESTLIFE/AUXINDO', category: 'AC', name: 'Inverter 1 PK', price: 4450000, pk: 1 },
+      { brand: 'BESTLIFE/AUXINDO', category: 'AC', name: 'Portable 1 PK', price: 4500000, pk: 1 },
+      { brand: 'BESTLIFE/AUXINDO', category: 'AC', name: 'Deluxe 1.5 PK', price: 5650000, pk: 1.5 },
+      { brand: 'BESTLIFE/AUXINDO', category: 'AC', name: 'Standing 2 PK', price: 11000000, pk: 2 },
+
+      // BESTLIFE / AUXINDO - Mesin Cuci Manual
+      { brand: 'BESTLIFE/AUXINDO', category: 'Mesin Cuci', name: 'BTW 165 SC (2 Tabung)', price: 3100000, kg: 16 },
+      { brand: 'BESTLIFE/AUXINDO', category: 'Mesin Cuci', name: 'BTS 165 SW (3 Tabung)', price: 3200000, kg: 16 },
+    ];
+
+    function buildDetailedFactorySpecs(item) {
+      const n = item.name.toUpperCase();
+      const b = item.brand.toUpperCase();
+
+      if (item.category === 'TV') {
+        const is4K = item.inch >= 50 || n.includes('UG') || n.includes('GUX') || n.includes('QNED') || n.includes('U6S') || n.includes('A6Q') || n.includes('Q6Q') || n.includes('UR8S') || n.includes('P7L') || n.includes('T61C') || n.includes('NX') || n.includes('NU8') || n.includes('C50') || n.includes('C55') || n.includes('C65');
+        const res = is4K ? '4K Ultra HD (3840 x 2160 px)' : (item.inch === 32 ? 'HD Ready (1366 x 768 px)' : 'Full HD (1920 x 1080 px)');
+        const panel = n.includes('QNED') ? 'QNED Mini-LED α5/α8 AI Processor'
+          : (n.includes('UR8S') || n.includes('U6S') ? 'Mini-LED Local Dimming + Quantum Dot'
+          : (n.includes('Q') || n.includes('QV') || n.includes('A400PRO') ? 'QLED Quantum Dot Color'
+          : 'Direct LED High Contrast Panel'));
+        const os = (b === 'LG') ? 'LG webOS Smart TV + ThinQ AI'
+          : (b === 'HISENSE' && (n.includes('A4Q') || n.includes('Q5S') || n.includes('A6Q') || n.includes('Q6Q')) ? 'VIDAA U7 Smart OS'
+          : 'Official Google TV / Android TV (Netflix, YouTube, Prime)');
+        const audio = b === 'POLYTRON' ? 'Dolby Audio + Subwoofer / Bazzoke Soundbar' : 'Dolby Audio / DTS Virtual:X Stereo 20W';
+        const watt = item.inch <= 32 ? '50W - 60W' : (item.inch <= 43 ? '75W - 95W' : (item.inch <= 65 ? '130W - 180W' : '240W - 380W'));
+        return {
+          capacity: `Layar ${item.inch} Inch • Daya ${watt}`,
+          warranty: b === 'POLYTRON' ? '5 Tahun Garansi Resmi (Termasuk Panel LED)' : '1 - 2 Tahun Garansi Resmi Panel & Sparepart',
+          spec: `${panel} • Resolusi ${res} • ${os} • ${audio} • DVB-T2 Digital TV, 3x HDMI, 2x USB, Wi-Fi & Bluetooth`
+        };
+      }
+
+      if (item.category === 'Kulkas') {
+        const doors = item.doors || '2 Pintu';
+        const isInverter = n.includes('RAP') || n.includes('INVERTER') || n.includes('SQVL') || n.includes('SQVS') || n.includes('SGVL') || n.includes('PGFB') || n.includes('PXAK') || n.includes('WIPMF') || n.includes('WEPMF') || n.includes('EFV') || n.includes('FIE') || n.includes('NRBB') || n.includes('HRTN') || n.includes('HRSN') || n.includes('R-WB');
+        const tech = isInverter ? 'Smart Inverter Compressor • Total No Frost (Tanpa Bunga Es)' : (doors === '1 Pintu' ? 'Direct Cooling • Semi-Auto Defrost • Low Voltage Running' : 'Multi Air Flow • No Frost Cooling System');
+        const liter = doors === '1 Pintu' ? '150L - 210L' : (doors === '4 Pintu' ? '470L - 650L' : '210L - 390L');
+        const watt = doors === '1 Pintu' ? '65W - 85W' : (doors === '4 Pintu' ? '140W - 180W' : '95W - 130W');
+        return {
+          capacity: `${doors} • Kapasitas ±${liter} • Daya ${watt}`,
+          warranty: isInverter ? '10 - 12 Tahun Garansi Kompresor Resmi' : '5 - 7 Tahun Garansi Kompresor Resmi',
+          spec: `${doors} • ${tech} • Rak Tempered Glass Anti Pecah (Beban s/d 100kg) • Deodorizer Anti Bau • Lampu LED Interior`
+        };
+      }
+
+      if (item.category === 'Mesin Cuci') {
+        const isFront = n.includes('FQW') || n.includes('BD-') || n.includes('TWF') || n.includes('F2515') || n.includes('WT1410') || n.includes('WFQP') || n.includes('TWT21') || n.includes('TWDT');
+        const isManual = n.includes('PWM') || n.includes('QW ') || n.includes('NAW') || n.includes('LTT') || n.includes('TWT76') || n.includes('TWT85') || n.includes('TWT95') || n.includes('TWT106') || n.includes('P1200') || n.includes('WS') || n.includes('ES T') || n.includes('MTEW') || n.includes('VHH') || n.includes('VHM') || n.includes('BTW') || n.includes('BTS');
+        const type = isFront ? 'Front Loading Direct Drive Inverter (Steam Care, 1200 RPM)' : (isManual ? 'Twin Tub / 2–3 Tabung Manual (Pulsator Kuat & Pengering Cepat)' : 'Top Loading Otomatis 1 Tabung (Zero Pressure & Auto Balance)');
+        const watt = isFront ? '250W - 450W (Cold Wash)' : (isManual ? '220W - 380W' : '320W - 450W');
+        return {
+          capacity: `Kapasitas ${item.kg} Kg • Daya Cuci ${watt}`,
+          warranty: isFront ? '10 Tahun Garansi Motor Inverter Resmi' : '3 - 5 Tahun Garansi Motor Resmi',
+          spec: `Kapasitas ${item.kg} Kg • ${type} • Tabung Stainless / Polypropylene Anti Karat • Hemat Air & Listrik`
+        };
+      }
+
+      if (item.category === 'AC') {
+        const isStanding = n.includes('STANDING') || n.includes('AUF');
+        const isPortable = n.includes('PORTABLE');
+        const isInverter = n.includes('INVERTER') || n.includes('AI06') || n.includes('AI09');
+        const type = isStanding ? 'Floor Standing AC' : (isPortable ? 'Portable AC (Roda Fleksibel)' : (isInverter ? 'Split Wall Inverter Hemat Listrik' : 'Split Wall Standard Fast Cooling'));
+        const btu = item.pk <= 0.5 ? '5.000 BTU/h' : (item.pk <= 1 ? '9.000 BTU/h' : (item.pk <= 1.5 ? '12.000 BTU/h' : (item.pk <= 2 ? '18.000 BTU/h' : '24.000+ BTU/h')));
+        const watt = item.pk <= 0.5 ? '350W - 410W' : (item.pk <= 1 ? '730W - 840W' : (item.pk <= 1.5 ? '1.050W - 1.180W' : '1.650W+'));
+        return {
+          capacity: `${item.pk} PK (${btu}) • Daya ${watt}`,
+          warranty: isInverter ? '10 Tahun Garansi Kompresor + 3 Tahun Sparepart' : '5 Tahun Garansi Kompresor + 3 Tahun Sparepart',
+          spec: `${type} • Daya ${item.pk} PK (${btu}) • Refrigerant R32 Ramah Lingkungan • Gold Fin Anti Karat • Turbo Mode & Sleep Mode`
+        };
+      }
+
+      if (item.category === 'Speaker') {
+        const isPro = n.includes('PRO') || n.includes('MAX 9000');
+        const power = isPro ? '120W - 300W RMS Super Bass' : '80W - 100W RMS Bazzoke';
+        return {
+          capacity: `Output ${power} • Daya 65W - 120W`,
+          warranty: '1 Tahun Garansi Resmi Pabrik',
+          spec: `Active Speaker System • ${power} • Bluetooth 5.0, USB, SD Card, AUX, FM Radio • Dual Mic Input Karaoke + Echo Control`
+        };
+      }
+
+      return {
+        capacity: 'Standar Pabrikan',
+        warranty: '1 Tahun Garansi Resmi',
+        spec: 'Produk Elektronik Original Bergaransi Resmi — TOKO SURYA AGUNG GORONTALO'
+      };
+    }
+
+    function createSKU(brand, name, idx) {
+      const cleanBrand = String(brand).replace(/[^A-Z0-9]/gi, '').toUpperCase();
+      const cleanName = String(name).replace(/[^A-Z0-9-]/gi, '').toUpperCase();
+      return `${cleanBrand}-${cleanName || idx}`;
+    }
+
+    function buildDefaultProducts() {
+      return DEFAULT_PRODUCTS_RAW.map((item, idx) => {
+        const specs = buildDetailedFactorySpecs(item);
+        return {
+          id: 'sa-' + (idx + 1),
+          sku: createSKU(item.brand, item.name, idx + 1),
+          brand: item.brand,
+          category: item.category,
+          name: item.name,
+          price: Number(item.price),
+          doors: item.doors || '',
+          inch: item.inch || null,
+          kg: item.kg || null,
+          pk: item.pk || null,
+          capacity: specs.capacity,
+          warranty: specs.warranty,
+          spec: specs.spec,
+          image: ''
+        };
+      });
+    }
+
+    // =========================================================================
+    // 4. STATE MANAGEMENT
+    // =========================================================================
+    let products = [];
+    let customBrands = [];
+    let customCategories = [];
+    let favorites = new Set();
+    let userRole = 'guest'; // 'guest' | 'visitor' | 'admin'
+    let activeCategory = 'ALL';
+    let showFavoritesOnly = false;
+    let confirmCallback = null;
+    let currentDetailProduct = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) products = parsed;
+          else { products = buildDefaultProducts(); saveProducts(); }
+        } else {
+          products = buildDefaultProducts();
+          saveProducts();
+        }
+      } catch { products = buildDefaultProducts(); }
+
+      try {
+        const cb = JSON.parse(localStorage.getItem(CUSTOM_BRANDS_KEY) || '[]');
+        if (Array.isArray(cb)) customBrands = cb;
+      } catch {}
+
+      try {
+        const cc = JSON.parse(localStorage.getItem(CUSTOM_CATS_KEY) || '[]');
+        if (Array.isArray(cc)) customCategories = cc;
+      } catch {}
+
+      try {
+        const f = localStorage.getItem(FAV_KEY);
+        if (f) favorites = new Set(JSON.parse(f));
+      } catch {}
+
+      try {
+        const r = localStorage.getItem(ROLE_KEY);
+        if (r === 'admin' || r === 'visitor') userRole = r;
+      } catch {}
+
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+    }
+
+    function saveProducts() { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); }
+    function saveCustomLists() {
+      localStorage.setItem(CUSTOM_BRANDS_KEY, JSON.stringify(customBrands));
+      localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(customCategories));
+    }
+    function saveFavorites() { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); }
+    function saveRole() { localStorage.setItem(ROLE_KEY, userRole); }
+
+    function getAllBrands() {
+      return [...new Set([...BASE_BRANDS, ...customBrands, ...products.map(p => p.brand)])];
+    }
+
+    function getAllCategories() {
+      return [...new Set([...BASE_CATEGORIES, ...customCategories, ...products.map(p => p.category)])];
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      document.getElementById('theme-icon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. WELCOME GATE / MENU LOGIN
+    // =========================================================================
+    function openWelcomeGate() {
+      document.getElementById('gate-login-error').classList.add('hidden');
+      document.getElementById('welcome-gate').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeWelcomeGate() {
+      document.getElementById('welcome-gate').classList.add('hidden');
+    }
+
+    function switchGateTab(tab) {
+      const tv = document.getElementById('gate-tab-visitor');
+      const ta = document.getElementById('gate-tab-admin');
+      const pv = document.getElementById('gate-panel-visitor');
+      const pa = document.getElementById('gate-panel-admin');
+      if (tab === 'visitor') {
+        tv.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md';
+        ta.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white';
+        pv.classList.remove('hidden'); pa.classList.add('hidden');
+      } else {
+        ta.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-gradient-to-r from-indigo-600 to-pink-600 text-white shadow-md';
+        tv.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white';
+        pa.classList.remove('hidden'); pv.classList.add('hidden');
+      }
+    }
+
+    function enterAsVisitor() {
+      userRole = 'visitor';
+      saveRole();
+      closeWelcomeGate();
+      updateAuthUI();
+      applyFilters();
+      showToast('Selamat datang di TOKO SURYA AGUNG GORONTALO!', 'info');
+    }
+
+    function handleGateAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('gate-admin-username').value.trim();
+      const p = document.getElementById('gate-admin-password').value.trim();
+      const err = document.getElementById('gate-login-error');
+      if (u === 'admin' && p === 'admin123') {
+        userRole = 'admin';
+        saveRole();
+        document.getElementById('gate-admin-password').value = '';
+        closeWelcomeGate();
+        updateAuthUI();
+        applyFilters();
+        showToast('Login Admin Toko berhasil!', 'success');
+      } else {
+        err.textContent = 'Username atau password salah.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. CETAK LABEL HARGA
+    // =========================================================================
+    function printProductPriceTag() {
+      if (!currentDetailProduct) return;
+      const p = currentDetailProduct;
+      const opt = getOptionLabel(p);
+      const printArea = document.getElementById('print-tag-area');
+      const logoSrc = localStorage.getItem(LOGO_STORAGE_KEY) || DEFAULT_LOGO_FILE;
+
+      printArea.innerHTML = `
+        <div style="border: 3px solid #0f172a; border-radius: 16px; padding: 20px; max-width: 420px; margin: 0 auto; font-family: Inter, sans-serif;">
+          <div style="display:flex; align-items:center; gap:12px; border-bottom:2px solid #e2e8f0; padding-bottom:12px; margin-bottom:12px;">
+            <img src="${logoSrc}" style="width:48px; height:48px; object-fit:contain; background:#000; border-radius:8px; padding:3px;" />
+            <div>
+              <div style="font-weight:900; font-size:15px;">TOKO SURYA AGUNG GORONTALO</div>
+              <div style="font-size:11px; color:#475569;">Dealer Elektronik Resmi &amp; Bergaransi</div>
+            </div>
+          </div>
+          <div style="font-size:12px; font-weight:800; color:#1d4ed8; text-transform:uppercase;">${escapeHtml(p.brand)} • ${escapeHtml(p.category)} ${opt ? '• ' + escapeHtml(opt) : ''}</div>
+          <div style="font-size:24px; font-weight:900; margin:4px 0;">${escapeHtml(p.name)}</div>
+          <div style="background:#f1f5f9; padding:10px 12px; border-radius:10px; margin:10px 0;">
+            <div style="font-size:28px; font-weight:900; color:#0f172a;">${formatRupiah(p.price)}</div>
+          </div>
+          <div style="font-size:11px; color:#334155; line-height:1.45; margin-bottom:14px;">${escapeHtml(p.spec || '')}</div>
+          <div style="font-family:monospace; font-size:11px; font-weight:700; border-top:1px dashed #cbd5e1; padding-top:10px;">KODE: ${escapeHtml(p.sku || p.id)}</div>
+        </div>
+      `;
+      printArea.classList.remove('hidden');
+      window.print();
+      setTimeout(() => printArea.classList.add('hidden'), 500);
+    }
+
+    // =========================================================================
+    // 7. HELPERS & RENDERING
+    // =========================================================================
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function getCategoryBadgeClass(cat) {
+      switch (cat) {
+        case 'TV': return 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-950/70 dark:text-blue-300 dark:border-blue-800';
+        case 'Mesin Cuci': return 'bg-teal-100 text-teal-800 border-teal-200 dark:bg-teal-950/70 dark:text-teal-300 dark:border-teal-800';
+        case 'AC': return 'bg-cyan-100 text-cyan-800 border-cyan-200 dark:bg-cyan-950/70 dark:text-cyan-300 dark:border-cyan-800';
+        case 'Kulkas': return 'bg-indigo-100 text-indigo-800 border-indigo-200 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800';
+        case 'Speaker': return 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800';
+        default: return 'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-950/70 dark:text-purple-300 dark:border-purple-800';
+      }
+    }
+
+    function getOptionLabel(p) {
+      if (p.category === 'Kulkas' && p.doors) return p.doors;
+      if (p.category === 'TV' && p.inch) return `${p.inch} Inch`;
+      if (p.category === 'Mesin Cuci' && p.kg) return `${p.kg} Kg`;
+      if (p.category === 'AC' && p.pk) return `${p.pk} PK`;
+      return '';
+    }
+
+    function getGoogleImageSearchUrl(p) {
+      return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${p.brand} ${p.name} ${p.category} official`)}`;
+    }
+
+    function getCategoryVisual(category, brand) {
+      const styles = {
+        'TV': {
+          bg: 'from-slate-900 via-blue-950 to-indigo-950',
+          svg: `<svg viewBox="0 0 120 90" class="w-16 h-16 drop-shadow-lg" fill="none"><rect x="8" y="10" width="104" height="60" rx="6" fill="#0f172a" stroke="#60a5fa" stroke-width="3"/><rect x="14" y="16" width="92" height="48" rx="3" fill="#1d4ed8" fill-opacity="0.45"/><path d="M46 70L42 82H78L74 70" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/></svg>`
+        },
+        'Kulkas': {
+          bg: 'from-slate-800 via-indigo-950 to-slate-900',
+          svg: `<svg viewBox="0 0 100 110" class="w-16 h-16 drop-shadow-lg" fill="none"><rect x="24" y="8" width="52" height="94" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="3"/><line x1="24" y1="42" x2="76" y2="42" stroke="#818cf8" stroke-width="3"/><line x1="34" y1="22" x2="34" y2="34" stroke="#c7d2fe" stroke-width="3.5" stroke-linecap="round"/><line x1="34" y1="54" x2="34" y2="74" stroke="#c7d2fe" stroke-width="3.5" stroke-linecap="round"/></svg>`
+        },
+        'Mesin Cuci': {
+          bg: 'from-teal-950 via-slate-900 to-navy-900',
+          svg: `<svg viewBox="0 0 100 110" class="w-16 h-16 drop-shadow-lg" fill="none"><rect x="18" y="10" width="64" height="90" rx="8" fill="#1e293b" stroke="#2dd4bf" stroke-width="3"/><line x1="18" y1="28" x2="82" y2="28" stroke="#2dd4bf" stroke-width="2.5"/><circle cx="50" cy="64" r="22" fill="#0f172a" stroke="#5eead4" stroke-width="3.5"/><path d="M35 66C41 58 51 70 65 62" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/></svg>`
+        },
+        'Speaker': {
+          bg: 'from-slate-950 via-amber-950 to-slate-900',
+          svg: `<svg viewBox="0 0 100 110" class="w-16 h-16 drop-shadow-lg" fill="none"><rect x="24" y="10" width="52" height="90" rx="10" fill="#1c1917" stroke="#fbbf24" stroke-width="3"/><circle cx="50" cy="34" r="10" fill="#0f172a" stroke="#fde68a" stroke-width="2.5"/><circle cx="50" cy="70" r="18" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/><circle cx="50" cy="70" r="6" fill="#f59e0b"/></svg>`
+        },
+        'AC': {
+          bg: 'from-cyan-950 via-slate-900 to-navy-900',
+          svg: `<svg viewBox="0 0 120 90" class="w-16 h-16 drop-shadow-lg" fill="none"><rect x="10" y="18" width="100" height="36" rx="8" fill="#1e293b" stroke="#22d3ee" stroke-width="3"/><line x1="22" y1="42" x2="98" y2="42" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/><path d="M34 62C30 70 38 74 34 80M60 62C56 70 64 74 60 80M86 62C82 70 90 74 86 80" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/></svg>`
+        }
+      };
+      const c = styles[category] || {
+        bg: 'from-purple-950 via-slate-900 to-navy-900',
+        svg: `<svg viewBox="0 0 100 100" class="w-16 h-16 drop-shadow-lg" fill="none"><rect x="18" y="18" width="64" height="64" rx="14" fill="#1e293b" stroke="#c084fc" stroke-width="3"/><circle cx="50" cy="50" r="16" stroke="#e879f9" stroke-width="3"/></svg>`
+      };
+      return `
+        <div class="w-full h-full bg-gradient-to-br ${c.bg} dot-grid flex flex-col items-center justify-center p-4 relative select-none">
+          ${c.svg}
+          <span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold tracking-widest text-white/90 uppercase">${escapeHtml(brand)}</span>
+        </div>
+      `;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const bg = type === 'success' ? 'bg-emerald-600' : (type === 'error' ? 'bg-rose-600' : 'bg-slate-800');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-xl ${bg} transition-all duration-300`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+    }
+
+    function populateSelects() {
+      const brands = getAllBrands();
+      const cats = getAllCategories();
+
+      const bf = document.getElementById('brand-filter');
+      const fb = document.getElementById('form-brand');
+      const fc = document.getElementById('form-category');
+
+      const prevBrandFilter = bf.value;
+      bf.innerHTML = '<option value="ALL">Semua Brand</option>';
+      fb.innerHTML = '';
+      brands.forEach(b => {
+        bf.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`);
+        fb.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`);
+      });
+      fb.insertAdjacentHTML('beforeend', `<option value="__CUSTOM__">+ Tambah Brand Lain...</option>`);
+      if (brands.includes(prevBrandFilter)) bf.value = prevBrandFilter;
+
+      fc.innerHTML = '';
+      cats.forEach(c => {
+        fc.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`);
+      });
+      fc.insertAdjacentHTML('beforeend', `<option value="__CUSTOM__">+ Tambah Kategori Lain...</option>`);
+
+      document.getElementById('stat-total-brands').textContent = brands.length;
+    }
+
+    function renderCategoryChips() {
+      const cats = ['ALL', ...getAllCategories()];
+      const catButtons = cats.map(cat => {
+        const active = activeCategory === cat;
+        const label = cat === 'ALL' ? 'Semua Kategori' : cat;
+        return `<button onclick="selectCategory('${escapeHtml(cat)}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${active ? 'bg-navy-900 dark:bg-blue-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">${escapeHtml(label)}</button>`;
+      }).join('');
+
+      document.getElementById('category-chips').innerHTML = catButtons;
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      if (cat !== 'Kulkas') document.getElementById('doors-filter').value = 'ALL';
+      if (cat !== 'TV') document.getElementById('inch-filter').value = 'ALL';
+      if (cat !== 'Mesin Cuci') document.getElementById('kg-filter').value = 'ALL';
+      if (cat !== 'AC') document.getElementById('pk-filter').value = 'ALL';
+      renderCategoryChips();
+      applyFilters();
+    }
+
+    function onSpecFilterChange(targetCategory, val) {
+      if (val !== 'ALL') {
+        activeCategory = targetCategory;
+        if (targetCategory !== 'Kulkas') document.getElementById('doors-filter').value = 'ALL';
+        if (targetCategory !== 'TV') document.getElementById('inch-filter').value = 'ALL';
+        if (targetCategory !== 'Mesin Cuci') document.getElementById('kg-filter').value = 'ALL';
+        if (targetCategory !== 'AC') document.getElementById('pk-filter').value = 'ALL';
+        renderCategoryChips();
+      }
+      applyFilters();
+    }
+
+    function updateAuthUI() {
+      const roleBadge = document.getElementById('role-badge');
+      const roleText = document.getElementById('role-text');
+      const adminBar = document.getElementById('admin-bar');
+
+      if (userRole === 'admin') {
+        roleBadge.className = 'hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400/20 border border-amber-400/40 text-amber-300';
+        roleText.textContent = 'Admin Toko';
+        adminBar.classList.remove('hidden');
+      } else {
+        roleBadge.className = 'hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 border border-cyan-400/30 text-cyan-200';
+        roleText.textContent = 'Pengunjung';
+        adminBar.classList.add('hidden');
+      }
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-icon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      lucide.createIcons();
+    }
+
+    function updateFavoritesBadge() {
+      document.getElementById('fav-badge').textContent = favorites.size;
+      document.getElementById('fav-toggle-btn').classList.toggle('ring-2', showFavoritesOnly);
+      document.getElementById('fav-toggle-btn').classList.toggle('ring-rose-500', showFavoritesOnly);
+      document.getElementById('fav-mode-banner').classList.toggle('hidden', !showFavoritesOnly);
+    }
+
+    function applyFilters() {
+      const search = document.getElementById('search-input').value.trim().toLowerCase();
+      const brand = document.getElementById('brand-filter').value;
+      const priceRange = document.getElementById('price-filter').value;
+      const sort = document.getElementById('sort-filter').value;
+      const doorsVal = document.getElementById('doors-filter').value;
+      const inchVal = document.getElementById('inch-filter').value;
+      const kgVal = document.getElementById('kg-filter').value;
+      const pkVal = document.getElementById('pk-filter').value;
+
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !search);
+
+      let filtered = products.filter(p => {
+        if (showFavoritesOnly && !favorites.has(p.id)) return false;
+        if (activeCategory !== 'ALL' && p.category !== activeCategory) return false;
+        if (brand !== 'ALL' && p.brand !== brand) return false;
+        if (doorsVal !== 'ALL' && p.doors !== doorsVal) return false;
+        if (inchVal !== 'ALL' && Number(p.inch) !== Number(inchVal)) return false;
+        if (pkVal !== 'ALL' && Number(p.pk) !== Number(pkVal)) return false;
+        if (kgVal !== 'ALL') {
+          const [minKg, maxKg] = kgVal.split('-').map(Number);
+          const pkg = Number(p.kg);
+          if (!pkg || pkg < minKg || pkg > maxKg) return false;
+        }
+        const priceNum = Number(p.price) || 0;
+        if (priceRange !== 'ALL') {
+          const [min, max] = priceRange.split('-').map(Number);
+          if (priceNum < min || priceNum > max) return false;
+        }
+        if (search) {
+          const opt = getOptionLabel(p);
+          const hay = `${p.sku || ''} ${p.brand} ${p.category} ${p.name} ${opt} ${p.capacity || ''} ${p.spec || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'price-asc') filtered.sort((a, b) => Number(a.price) - Number(b.price));
+      else if (sort === 'price-desc') filtered.sort((a, b) => Number(b.price) - Number(a.price));
+      else if (sort === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      document.getElementById('result-count').textContent = filtered.length;
+      document.getElementById('total-count').textContent = products.length;
+      document.getElementById('stat-total-products').textContent = products.length;
+
+      renderProducts(filtered);
+    }
+
+    function renderProducts(list) {
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const isAdmin = userRole === 'admin';
+      const logoSrc = localStorage.getItem(LOGO_STORAGE_KEY) || DEFAULT_LOGO_FILE;
+
+      grid.innerHTML = list.map(p => {
+        const isFav = favorites.has(p.id);
+        const opt = getOptionLabel(p);
+        const catBadgeCls = getCategoryBadgeClass(p.category);
+        const hasImg = p.image && p.image.trim().length > 0;
+
+        return `
+          <article class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col group">
+            <div class="relative h-44 overflow-hidden cursor-pointer bg-slate-100 dark:bg-slate-800" onclick="openDetailModal('${p.id}')">
+              ${hasImg
+                ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" class="w-full h-full object-contain bg-white p-3 group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                   <div style="display:none" class="w-full h-full">${getCategoryVisual(p.category, p.brand)}</div>`
+                : getCategoryVisual(p.category, p.brand)
+              }
+              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                <span class="w-6 h-6 rounded-lg bg-black p-0.5 border border-slate-700 shadow overflow-hidden">
+                  <img src="${logoSrc}" alt="SA" class="store-logo-img w-full h-full object-contain rounded-sm" onerror="handleLogoFallback(this)" />
+                </span>
+                <span class="px-2 py-0.5 rounded-lg bg-navy-900/90 text-white text-[10px] font-extrabold tracking-wider uppercase shadow">
+                  ${escapeHtml(p.brand)}
+                </span>
+              </div>
+
+              <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-lg border text-[10px] font-bold shadow-sm ${catBadgeCls}">
+                ${escapeHtml(p.category)}
+              </span>
+              ${opt ? `<span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold shadow">${escapeHtml(opt)}</span>` : ''}
+              <button
+                onclick="event.stopPropagation(); toggleFavorite('${p.id}')"
+                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/95 dark:bg-slate-900/95 flex items-center justify-center shadow-md hover:scale-110 transition ${isFav ? 'text-rose-500' : 'text-slate-400 hover:text-rose-500'}"
+                title="Favorit"
+              >
+                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500' : ''}"></i>
+              </button>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between gap-2.5">
+              <div>
+                <h3 onclick="openDetailModal('${p.id}')" class="text-base font-black text-slate-900 dark:text-white cursor-pointer hover:text-blue-600 dark:hover:text-cyan-400 transition truncate">
+                  ${escapeHtml(p.name)}
+                </h3>
+
+                <p class="text-lg font-black text-blue-600 dark:text-cyan-400 mt-0.5">${formatRupiah(p.price)}</p>
+
+                <p class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2">
+                  ${escapeHtml(p.spec || 'Produk Original Garansi Resmi')}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <button onclick="openDetailModal('${p.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-navy-900 dark:bg-blue-600 hover:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+                  <i data-lucide="list-checks" class="w-3.5 h-3.5"></i> Detail Spesifikasi
+                </button>
+                ${isAdmin ? `
+                  <button onclick="openProductFormModal('${p.id}')" class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition" title="Edit">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                  </button>
+                  <button onclick="confirmDeleteProduct('${p.id}')" class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800 transition" title="Hapus">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                ` : `
+                  <a href="https://wa.me/?text=${encodeURIComponent(`Halo TOKO SURYA AGUNG GORONTALO, saya mau pesan:\n${p.brand} - ${p.name} ${opt ? `(${opt})` : ''}\nHarga: ${formatRupiah(p.price)}\nApakah stok tersedia?`)}" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition" title="Pesan WhatsApp">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  </a>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. EVENT ACTIONS & MODALS
+    // =========================================================================
+    document.getElementById('search-form').addEventListener('submit', e => { e.preventDefault(); applyFilters(); });
+    document.getElementById('search-input').addEventListener('input', () => applyFilters());
+
+    function clearSearch() { document.getElementById('search-input').value = ''; applyFilters(); }
+
+    function resetAllFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('brand-filter').value = 'ALL';
+      document.getElementById('price-filter').value = 'ALL';
+      document.getElementById('sort-filter').value = 'default';
+      document.getElementById('doors-filter').value = 'ALL';
+      document.getElementById('inch-filter').value = 'ALL';
+      document.getElementById('kg-filter').value = 'ALL';
+      document.getElementById('pk-filter').value = 'ALL';
+      activeCategory = 'ALL';
+      showFavoritesOnly = false;
+      renderCategoryChips();
+      updateFavoritesBadge();
+      applyFilters();
+    }
+
+    function toggleFavorite(id) {
+      if (favorites.has(id)) { favorites.delete(id); showToast('Dihapus dari Favorit', 'info'); }
+      else { favorites.add(id); showToast('Ditambahkan ke Favorit', 'success'); }
+      saveFavorites(); updateFavoritesBadge(); applyFilters();
+    }
+
+    function toggleFavoritesFilter() {
+      showFavoritesOnly = !showFavoritesOnly;
+      updateFavoritesBadge(); applyFilters();
+    }
+
+    function openDetailModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      currentDetailProduct = p;
+      const opt = getOptionLabel(p);
+
+      document.getElementById('detail-brand-badge').textContent = p.brand;
+      document.getElementById('detail-cat-badge').textContent = p.category;
+      const optBadge = document.getElementById('detail-option-badge');
+      if (opt) { optBadge.textContent = opt; optBadge.classList.remove('hidden'); }
+      else { optBadge.classList.add('hidden'); }
+
+      document.getElementById('detail-name').textContent = p.name;
+      document.getElementById('detail-price').textContent = formatRupiah(p.price);
+
+      const imgBox = document.getElementById('detail-image-box');
+      imgBox.innerHTML = (p.image && p.image.trim())
+        ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain bg-white p-4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div style="display:none" class="w-full h-full">${getCategoryVisual(p.category, p.brand)}</div>`
+        : getCategoryVisual(p.category, p.brand);
+
+      document.getElementById('detail-search-img-link').href = getGoogleImageSearchUrl(p);
+
+      const rows = [
+        ['Toko Resmi', 'TOKO SURYA AGUNG GORONTALO'],
+        ['Kode Tipe / SKU', p.sku || p.id],
+        ['Merek / Brand', p.brand],
+        ['Tipe / Model', p.name],
+        ['Kategori', p.category],
+        ...(p.doors ? [['Jumlah Pintu', p.doors]] : []),
+        ...(p.inch ? [['Ukuran Layar', `${p.inch} Inch`]] : []),
+        ...(p.kg ? [['Kapasitas Cuci', `${p.kg} Kg`]] : []),
+        ...(p.pk ? [['Daya Pendingin', `${p.pk} PK`]] : []),
+        ...(p.capacity ? [['Kapasitas & Daya', p.capacity]] : []),
+        ['Spesifikasi Asli', p.spec || '-'],
+        ['Garansi Pabrik', p.warranty || 'Garansi Resmi Pabrik']
+      ];
+      document.getElementById('detail-spec-rows').innerHTML = rows.map(([k, v]) => `
+        <div class="grid grid-cols-3 gap-2 px-3.5 py-2">
+          <span class="text-slate-400 font-medium">${escapeHtml(k)}</span>
+          <span class="col-span-2 font-semibold text-slate-800 dark:text-slate-100 text-right">${escapeHtml(v)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('detail-wa-btn').href = `https://wa.me/?text=${encodeURIComponent(`Halo TOKO SURYA AGUNG GORONTALO, saya tertarik memesan:\nBrand: ${p.brand}\nTipe: ${p.name} ${opt ? `(${opt})` : ''}\nHarga: ${formatRupiah(p.price)}\nSpesifikasi: ${p.spec || '-'}\nApakah stok masih tersedia?`)}`;
+
+      const favBtn = document.getElementById('detail-fav-btn');
+      const isFav = favorites.has(p.id);
+      favBtn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : ''}"></i> ${isFav ? 'Hapus dari Favorit' : 'Tambah ke Favorit'}`;
+      favBtn.onclick = () => { toggleFavorite(p.id); openDetailModal(p.id); };
+
+      const adminActions = document.getElementById('detail-admin-actions');
+      if (userRole === 'admin') {
+        adminActions.classList.remove('hidden');
+        document.getElementById('detail-edit-btn').onclick = () => { closeDetailModal(); openProductFormModal(p.id); };
+        document.getElementById('detail-delete-btn').onclick = () => { closeDetailModal(); confirmDeleteProduct(p.id); };
+      } else { adminActions.classList.add('hidden'); }
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
+
+    // Admin Brand & Category Manager
+    function openBrandCategoryModal() {
+      if (userRole !== 'admin') return;
+      document.getElementById('new-brand-name').value = '';
+      document.getElementById('new-category-name').value = '';
+      document.getElementById('brand-cat-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeBrandCategoryModal() { document.getElementById('brand-cat-modal').classList.add('hidden'); }
+
+    function handleAddCustomBrand(e) {
+      e.preventDefault();
+      const val = document.getElementById('new-brand-name').value.trim().toUpperCase();
+      if (!val) return;
+      if (!getAllBrands().includes(val)) {
+        customBrands.push(val);
+        saveCustomLists();
+        populateSelects();
+      }
+      document.getElementById('new-brand-name').value = '';
+      showToast(`Brand "${val}" berhasil ditambahkan!`, 'success');
+    }
+
+    function handleAddCustomCategory(e) {
+      e.preventDefault();
+      const val = document.getElementById('new-category-name').value.trim();
+      if (!val) return;
+      if (!getAllCategories().includes(val)) {
+        customCategories.push(val);
+        saveCustomLists();
+        populateSelects();
+        renderCategoryChips();
+      }
+      document.getElementById('new-category-name').value = '';
+      showToast(`Kategori "${val}" berhasil ditambahkan!`, 'success');
+    }
+
+    // Logo Manager Modal
+    function openLogoManagerModal() {
+      if (userRole !== 'admin') return;
+      document.getElementById('logo-manager-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeLogoManagerModal() { document.getElementById('logo-manager-modal').classList.add('hidden'); }
+
+    // Product Form Modal
+    function toggleCustomBrandInput() {
+      const isCustom = document.getElementById('form-brand').value === '__CUSTOM__';
+      document.getElementById('form-custom-brand').classList.toggle('hidden', !isCustom);
+      document.getElementById('form-custom-brand').required = isCustom;
+    }
+
+    function toggleCustomCategoryInput() {
+      const isCustom = document.getElementById('form-category').value === '__CUSTOM__';
+      document.getElementById('form-custom-category').classList.toggle('hidden', !isCustom);
+      document.getElementById('form-custom-category').required = isCustom;
+    }
+
+    function openProductFormModal(id = null) {
+      if (userRole !== 'admin') return;
+      populateSelects();
+      document.getElementById('form-product-id').value = id || '';
+      document.getElementById('form-custom-brand').classList.add('hidden');
+      document.getElementById('form-custom-brand').value = '';
+      document.getElementById('form-custom-category').classList.add('hidden');
+      document.getElementById('form-custom-category').value = '';
+
+      if (id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('form-modal-title').textContent = 'Edit Produk & Spesifikasi';
+        document.getElementById('form-brand').value = p.brand;
+        document.getElementById('form-category').value = p.category;
+        document.getElementById('form-name').value = p.name;
+        document.getElementById('form-price').value = p.price;
+        document.getElementById('form-doors').value = p.doors || '';
+        document.getElementById('form-inch').value = p.inch || '';
+        document.getElementById('form-kg').value = p.kg || '';
+        document.getElementById('form-pk').value = p.pk || '';
+        document.getElementById('form-capacity').value = p.capacity || '';
+        document.getElementById('form-warranty').value = p.warranty || '';
+        document.getElementById('form-spec').value = p.spec || '';
+        document.getElementById('form-image').value = p.image || '';
+      } else {
+        document.getElementById('form-modal-title').textContent = 'Tambah Produk Baru';
+        document.getElementById('form-brand').value = BASE_BRANDS[0];
+        document.getElementById('form-category').value = 'TV';
+        document.getElementById('form-name').value = '';
+        document.getElementById('form-price').value = '';
+        document.getElementById('form-doors').value = '';
+        document.getElementById('form-inch').value = '';
+        document.getElementById('form-kg').value = '';
+        document.getElementById('form-pk').value = '';
+        document.getElementById('form-capacity').value = '';
+        document.getElementById('form-warranty').value = '';
+        document.getElementById('form-spec').value = '';
+        document.getElementById('form-image').value = '';
+      }
+      updateFormSearchLink();
+      document.getElementById('product-form-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeProductFormModal() { document.getElementById('product-form-modal').classList.add('hidden'); }
+    function updateFormSearchLink() {
+      document.getElementById('form-google-img-link').href = getGoogleImageSearchUrl({
+        brand: document.getElementById('form-brand').value === '__CUSTOM__' ? document.getElementById('form-custom-brand').value : document.getElementById('form-brand').value,
+        category: document.getElementById('form-category').value === '__CUSTOM__' ? document.getElementById('form-custom-category').value : document.getElementById('form-category').value,
+        name: document.getElementById('form-name').value
+      });
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('form-product-id').value;
+
+      let brandVal = document.getElementById('form-brand').value;
+      if (brandVal === '__CUSTOM__') {
+        brandVal = document.getElementById('form-custom-brand').value.trim().toUpperCase();
+        if (!getAllBrands().includes(brandVal)) { customBrands.push(brandVal); saveCustomLists(); }
+      }
+
+      let catVal = document.getElementById('form-category').value;
+      if (catVal === '__CUSTOM__') {
+        catVal = document.getElementById('form-custom-category').value.trim();
+        if (!getAllCategories().includes(catVal)) { customCategories.push(catVal); saveCustomLists(); }
+      }
+
+      const nameVal = document.getElementById('form-name').value.trim();
+      const payload = {
+        brand: brandVal,
+        category: catVal,
+        name: nameVal,
+        sku: createSKU(brandVal, nameVal, Date.now()),
+        price: Number(document.getElementById('form-price').value),
+        doors: document.getElementById('form-doors').value || '',
+        inch: document.getElementById('form-inch').value ? Number(document.getElementById('form-inch').value) : null,
+        kg: document.getElementById('form-kg').value ? Number(document.getElementById('form-kg').value) : null,
+        pk: document.getElementById('form-pk').value ? Number(document.getElementById('form-pk').value) : null,
+        capacity: document.getElementById('form-capacity').value.trim(),
+        warranty: document.getElementById('form-warranty').value.trim(),
+        spec: document.getElementById('form-spec').value.trim(),
+        image: document.getElementById('form-image').value.trim()
+      };
+
+      if (!payload.spec) {
+        const auto = buildDetailedFactorySpecs(payload);
+        payload.spec = auto.spec;
+        if (!payload.capacity) payload.capacity = auto.capacity;
+        if (!payload.warranty) payload.warranty = auto.warranty;
+      }
+
+      if (id) {
+        const idx = products.findIndex(x => x.id === id);
+        if (idx !== -1) products[idx] = { ...products[idx], ...payload };
+        showToast('Produk diperbarui!', 'success');
+      } else {
+        products.unshift({ id: 'sa-' + Date.now(), ...payload });
+        showToast('Produk baru berhasil ditambahkan!', 'success');
+      }
+      saveProducts(); populateSelects(); renderCategoryChips(); closeProductFormModal(); applyFilters();
+    }
+
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirm-ok-btn').onclick = () => { closeConfirmModal(); if (confirmCallback) confirmCallback(); };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+
+    function confirmDeleteProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      openConfirmModal('Hapus Produk?', `"${p.brand} ${p.name}" akan dihapus dari katalog.`, () => {
+        products = products.filter(x => x.id !== id);
+        favorites.delete(id);
+        saveProducts(); saveFavorites(); updateFavoritesBadge(); applyFilters();
+        showToast('Produk berhasil dihapus.', 'info');
+      });
+    }
+
+    function openResetConfirmModal() {
+      openConfirmModal('Reset Data Default?', 'Semua produk akan dikembalikan ke daftar bawaan v6.', () => {
+        products = buildDefaultProducts(); saveProducts(); populateSelects(); renderCategoryChips(); resetAllFilters();
+        showToast('Katalog direset ke data default.', 'success');
+      });
+    }
+
+    function exportCatalogJSON() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `surya-agung-gorontalo-katalog-v6.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('Export JSON berhasil.', 'success');
+    }
+
+    function importCatalogJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error('Harus array JSON');
+          products = parsed.map((item, idx) => ({
+            id: item.id || ('sa-imp-' + Date.now() + '-' + idx),
+            sku: item.sku || createSKU(item.brand || 'ITEM', item.name || idx, idx),
+            brand: String(item.brand || 'LAINNYA').toUpperCase(),
+            category: String(item.category || 'TV'),
+            name: String(item.name || 'Produk'),
+            price: Number(item.price) || 0,
+            doors: String(item.doors || ''),
+            inch: item.inch ? Number(item.inch) : null,
+            kg: item.kg ? Number(item.kg) : null,
+            pk: item.pk ? Number(item.pk) : null,
+            capacity: String(item.capacity || ''),
+            warranty: String(item.warranty || ''),
+            spec: String(item.spec || ''),
+            image: String(item.image || '')
+          }));
+          saveProducts(); populateSelects(); renderCategoryChips(); applyFilters();
+          showToast(`Berhasil impor ${products.length} produk.`, 'success');
+        } catch (err) { showToast('Gagal impor JSON: ' + err.message, 'error'); }
+        finally { event.target.value = ''; }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP APPLICATION
+    // =========================================================================
+    loadState();
+    applyStoreLogos();
+    populateSelects();
+    renderCategoryChips();
+    updateAuthUI();
+    updateFavoritesBadge();
+    applyFilters();
+
+    setInterval(nextHeroSlide, 7000);
+
+    if (userRole === 'admin' || userRole === 'visitor') {
+      closeWelcomeGate();
+    } else {
+      openWelcomeGate();
+    }
+  </script>
+</body>
+</html>
